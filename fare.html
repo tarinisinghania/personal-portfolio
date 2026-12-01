@@ -3,100 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Fare Magazine — Tarini Singhania</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
-    <link rel="stylesheet" href="fare.css">
+    <!-- shared site styles first (header, fonts, cursor), then this page's layout -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css">
 </head>
-<body>
-<nav>
+<body class="project-page">
+
+<!-- HEADER: same as the home page -->
+<header class="topbar">
     <div class="nav-left">
-        <a href="index.html">
-            <span class="name-bold">Tarini Singhania</span>
-        </a>
+        <div class="nav-name">
+            <a class="name-bold" href="index.html">Tarini Singhania</a>
+        </div>
     </div>
 
-    <div class="nav-right">
-        <a href="index.html?page=play">Archive</a>
-        <a href="index.html?page=about">About</a>
-    </div>
-</nav>
+    <nav class="nav-right">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="index.html?page=play">Playground</a>
+        <a class="nav-link" href="index.html?page=about">About</a>
+    </nav>
 
-<section class="project-hero">
-
-    <div class="hero-left">
-        <img src="images/fare/fare-logo.png" alt="Fare Logo" class="project-logo">
-    </div>
-
-    <div class="hero-right">
-        <p class="project-description">
-            Fare is a food-focused travel magazine exploring the depth of culture in a single city. I have redesign the logo for this periodical that evolves over time according to the 24 hours of the day. I have taken inspiration from the process of food molding as the day goes by to design it into a fun and fascinating logo. The logo slowly looses its structure and grows its own form by the end of the day. Each publication will have the logo according to the time in the city where it is being published.<br>
-            <span>Softwares used: Html, CSS, Javascript & Adobe Illustrator</span>
-            
-        </p>
-    </div>
-
-</section>
+    <a class="next-link" href="editorial.html">Next project &rarr;</a>
+</header>
 
 
-<section class="project-showcase">
+<main class="project">
 
-    <div class="showcase-container">
+    <!-- INTRO: title | details | description -->
+    <section class="project-intro">
 
-        <!-- STRUCTURED GRID (1–12) -->
-        <div class="structured-grid">
-            <img src="images/fare/1.png" alt="">
-            <img src="images/fare/2.png" alt="">
-            <img src="images/fare/3.png" alt="">
-            <img src="images/fare/4.png" alt="">
-            <img src="images/fare/5.png" alt="">
-            <img src="images/fare/6.png" alt="">
-            <img src="images/fare/7.png" alt="">
-            <img src="images/fare/8.png" alt="">
-            <img src="images/fare/9.png" alt="">
-            <img src="images/fare/10.png" alt="">
-            <img src="images/fare/11.png" alt="">
-            <img src="images/fare/12.png" alt="">
+        <div class="intro-title">
+            <h1>Fare Magazine</h1>
         </div>
 
-
-        <!-- UNSTRUCTURED / EDITORIAL SECTION -->
-        <div class="editorial-layout">
-
-            <!-- Full width -->
-            <!-- <div class="row full">
-                <img src="images/fare/laptop.png" alt="">
-            </div> -->
-
-            <!-- 2 column -->
-            <div class="row three">
-                <img src="images/fare/mag1.png" alt="">
-                <img src="images/fare/mag2.png" alt="">
-                <img src="images/fare/mag3.png" alt="">
+        <div class="intro-meta">
+            <div class="meta-block">
+                <p class="meta-label">Services</p>
+                <p>Creative Coding</p>
+                <p>Brand Identity</p>
+                <p>Logo Design</p>
             </div>
-
-            <!-- Single centered -->
-
-            <!-- 3 column -->
-            <div class="row single">
-                <img src="images/fare/tarini3.png" alt="">
+            <div class="meta-block">
+                <p class="meta-label">Tools</p>
+                <p>HTML, CSS, JavaScript</p>
+                <p>Adobe Illustrator</p>
             </div>
-
-            <div class="row two">
-                <img src="images/fare/mobile.png" alt="">
-                <img src="images/fare/laptop.png" alt="">
+            <div class="meta-block">
+                <p class="meta-label">Instructor</p>
+                <p>Talia Cotton</p>
             </div>
-
-            <div class="row single">
-                <img src="images/fare/mobile1.png" alt="">
-            </div>
-
-
-
         </div>
 
-    </div>
+        <div class="intro-description">
+            <p class="meta-label">Description</p>
+            <p>Fare is a food-focused travel magazine that explores the depth of culture in a single city. I redesigned its logo as one that evolves over the 24 hours of the day.</p>
+            <p>The idea comes from the way food molds as the day goes on. The logo slowly loses its structure and grows its own form by the end of the day, and each issue carries the logo for the time in the city where it's published.</p>
+        </div>
 
-</section>
+    </section>
+
+
+    <!-- (01) FEATURE: small + large, like the reference -->
+    <section class="block feature">
+        <figure class="feature-small">
+            <!-- old logo vs new logo -->
+            <div class="logo-frame logo-compare">
+                <div class="compare-item">
+                    <p class="compare-label">Before</p>
+                    <img src="images/fare/fare-logo-old.webp" alt="Original Fare logo">
+                </div>
+                <div class="compare-divider" aria-hidden="true"></div>
+                <div class="compare-item">
+                    <p class="compare-label">After</p>
+                    <img src="images/fare/fare-logo.png" alt="Redesigned Fare logo">
+                    <p class="compare-tagline">Insightful city journals for the hungry reader.</p>
+                </div>
+            </div>
+        </figure>
+        <figure class="feature-large">
+            <!-- the logo molding from 12:00 AM to 11:59 PM, rendered from the project code -->
+            <video src="images/fare/fare-24-hours.mp4" poster="images/fare/fare-logo.png"
+                   autoplay muted loop playsinline preload="metadata"
+                   aria-label="The Fare logo molding over 24 hours"></video>
+        </figure>
+    </section>
+
+
+    <!-- (02) THE LOGO ACROSS THE DAY -->
+    <section class="block logo-block">
+        <!-- each logo is 2 hours apart (12 AM → 10 PM); edit the % if yours differ -->
+        <div class="logo-grid">
+            <figure class="logo-state">
+                <img src="images/fare/1.png" alt="Fare logo at 12 AM">
+                <figcaption>Molding 0%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/2.png" alt="Fare logo at 2 AM">
+                <figcaption>Molding 7%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/3.png" alt="Fare logo at 4 AM">
+                <figcaption>Molding 13%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/4.png" alt="Fare logo at 6 AM">
+                <figcaption>Molding 20%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/5.png" alt="Fare logo at 8 AM">
+                <figcaption>Molding 30%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/6.png" alt="Fare logo at 10 AM">
+                <figcaption>Molding 40%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/7.png" alt="Fare logo at 12 PM">
+                <figcaption>Molding 50%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/8.png" alt="Fare logo at 2 PM">
+                <figcaption>Molding 60%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/9.png" alt="Fare logo at 4 PM">
+                <figcaption>Molding 70%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/10.png" alt="Fare logo at 6 PM">
+                <figcaption>Molding 80%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/11.png" alt="Fare logo at 8 PM">
+                <figcaption>Molding 87%</figcaption>
+            </figure>
+            <figure class="logo-state">
+                <img src="images/fare/12.png" alt="Fare logo at 10 PM">
+                <figcaption>Molding 93%</figcaption>
+            </figure>
+        </div>
+    </section>
+
+
+    <!-- (03) MAGAZINE -->
+    <section class="block">
+        <div class="row three">
+            <img src="images/fare/mag1.png" alt="Fare magazine">
+            <img src="images/fare/mag2.png" alt="">
+            <img src="images/fare/mag3.png" alt="">
+        </div>
+    </section>
+
+
+    <!-- (04) FULL WIDTH -->
+    <section class="block">
+        <img class="full" src="images/fare/tarini3.png" alt="">
+    </section>
+
+
+    <!-- (05) PHONE + LAPTOP -->
+    <section class="block">
+        <div class="row device">
+            <img src="images/fare/mobile.png" alt="">
+            <img src="images/fare/laptop.png" alt="">
+        </div>
+    </section>
+
+
+    <!-- (06) CLOSING IMAGE -->
+    <section class="block">
+        <img class="centered" src="images/fare/fare-mockup-phones.png" alt="">
+    </section>
+
+</main>
+
+<!-- "Other projects" is added here automatically by script.js -->
 <script src="script.js"></script>
 </body>
 </html>

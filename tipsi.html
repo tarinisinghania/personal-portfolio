@@ -3,43 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tipsi — Tarini Singhania</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <!-- shared site styles (header, fonts, cursor), the project-page layout, then Tipsi's case-study sections -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css">
     <link rel="stylesheet" href="tipsi.css">
 </head>
-<body>
+<body class="project-page tipsi-page">
 
-<nav>
+<!-- HEADER: same as the home page -->
+<header class="topbar">
     <div class="nav-left">
-        <a href="index.html">
-            <span class="name-bold">Tarini Singhania</span>
-        </a>
+        <div class="nav-name">
+            <a class="name-bold" href="index.html">Tarini Singhania</a>
+        </div>
     </div>
 
-    <div class="nav-right">
-        <a href="index.html?page=play">Archive</a>
-        <a href="index.html?page=about">About</a>
-    </div>
-</nav>
+    <nav class="nav-right">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="index.html?page=play">Playground</a>
+        <a class="nav-link" href="index.html?page=about">About</a>
+    </nav>
 
-        <div class="item1">
+    <a class="next-link" href="fare.html">Next project &rarr;</a>
+</header>
+
+
+<main class="project">
+
+    <!-- INTRO: title | details | description -->
+    <section class="project-intro">
+
+        <div class="intro-title">
             <h1>Tipsi</h1>
         </div>
-        <div class="grid-container">
-            <div class="grid-item item2">
-                <h1>Problem Statement</h1>
-                <p>How might we allow <span>new drinkers</span> to <span>easily know how much to drink</span> that <span>will help avoid blackout nights and hangovers</span>?</p>
+
+        <div class="intro-meta">
+            <div class="meta-block">
+                <p class="meta-label">Services</p>
+                <p>UX Design</p>
+                <p>UI Design</p>
+                <p>Interaction Design</p>
+                <p>Identity Design</p>
+                <p>System Design</p>
             </div>
-            <div class="grid item item5">
-                <h1>Value proposition</h1>
-                <p><span>Tipsi</span> is the app that allows <span>new drinkers</span> to <span>determine their alcohol limits</span> by <span>caculating recommended comsumption judging by health and daily lifestyle.</span></p>
-               </div>
-            <div class="grid-item item3"></div>
-       </div>
-       <div class="image">
-            <div class="mockup"><img src="images/tipsi/tipsi_mockup2 2.png" alt=""></div>
-            <div class="mockup1"><img src="images/tipsi/tipsi.png" alt=""></div>
+            <div class="meta-block">
+                <p class="meta-label">Type</p>
+                <p>Mobile app</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Instructor</p>
+                <p>Sally Chung</p>
+            </div>
         </div>
+
+        <div class="intro-description">
+            <p class="meta-label">Problem statement</p>
+            <p>How might we allow new drinkers to easily know how much to drink, to help avoid blackout nights and hangovers?</p>
+            <p class="meta-label" style="margin-top:26px">Value proposition</p>
+            <p>Tipsi is the app that allows new drinkers to determine their alcohol limits by calculating recommended consumption based on their health and daily lifestyle.</p>
+        </div>
+
+    </section>
+
+
+    <!-- APP MOCKUPS -->
+    <section class="block">
+        <div class="row">
+            <img src="images/tipsi/tipsi_mockup2 2.png" alt="Tipsi app mockup">
+            <img src="images/tipsi/tipsi.png" alt="Tipsi app screens">
+        </div>
+    </section>
+
+</main>
+
+
+<!-- CASE STUDY -->
        <div class="item4">
         <h1>Key Features</h1>
         <div class="key-grid">

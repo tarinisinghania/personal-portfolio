@@ -1,37 +1,21 @@
+/* Fonts: Libre Caslon Text (serif) + Archivo (sans-serif) */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap");
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    /* font-family: myfont; */
 }
 
 body{
     background:#ffffff;
     color:#111;
     overflow-x:hidden;
+    font-family:"Archivo", "Helvetica Neue", Arial, sans-serif;      /* default; serif text sets Caslon itself */
 }
-  body {
-    cursor: url('favicon.png'), 32px 32px;
-  }
 
 body.transitioning{
     background:#ff1500;
-}
-
-
-@font-face {
-  font-family: myfont;
-  src: url(PPEiko-Medium.otf);
-}
-
-@font-face {
-  font-family: myfont1;
-  src: url(PPEiko-LightItalic.otf);
-}
-
-@font-face {
-  font-family: myfont2;
-  src: url(PPEiko-Thin.otf);
 }
 
 .page{
@@ -43,63 +27,126 @@ body.transitioning{
     opacity:1;
 }
 
-/* NAVIGATION */
-nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    padding:40px 40px;
+/* NAVIGATION — top bar */
+:root{
+    --bar-h:160px;            /* set by script.js to the bar's full height */
+}
+
+body{
+    padding-top:var(--bar-h);
+}
+
+.topbar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    padding:36px 40px 30px 40px;
+    background:transparent;              /* no background at the top */
+    z-index:100;
+    pointer-events:none;                 /* let clicks reach the page… */
+}
+
+.topbar .nav-left,
+.topbar .nav-right{
+    pointer-events:auto;                 /* …except on the name and links */
+}
+
+/* Soft white fade behind the bar, shown once you scroll */
+.topbar::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:var(--fade-h, 100px);
+    z-index:-1;
+    pointer-events:none;
+    background:linear-gradient(to bottom,
+        rgba(255,255,255,0.97) 0%,
+        rgba(255,255,255,0.9) 50%,
+        rgba(255,255,255,0.4) 80%,
+        rgba(255,255,255,0) 100%);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    -webkit-mask-image:linear-gradient(to bottom, #000 60%, transparent 100%);
+    mask-image:linear-gradient(to bottom, #000 60%, transparent 100%);
+    opacity:0;
+    transition:opacity 0.4s ease;
+}
+
+/* Name + paragraph, top left. Width leaves room for the centered nav */
+.nav-left{
+    max-width:min(400px, calc(50vw - 260px));
+    min-width:240px;
 }
 
 .nav-name{
     font-size:15px;
     line-height:1.4;
-    max-width:550px;
     cursor:pointer;
 }
 
 .name-bold{
     color:#83acff;
-    font-family: myfont;
-    font-size: 16px;
-}
-.nav-left a{
-    color:#83acff;
-}
-.nav-left a.active{
-    color: black;
+    font-family: "Libre Caslon Text", "Big Caslon", Caslon, serif;
+    font-weight:400;
+    font-size:16px;
 }
 
 .name-description{
     font-weight:400;
-    font-family: myfont2;
-    /* color: #797878; */
+    font-family: "Libre Caslon Text", "Big Caslon", Caslon, serif;
+    transition:opacity 0.35s ease, visibility 0.35s;
 }
 
+/* Nav items: centered, level with your name */
 .nav-right{
+    position:absolute;
+    top:36px;
+    left:50%;
+    transform:translateX(-50%);
     display:flex;
-    gap:200px;
+    gap:60px;
     font-size:16px;
-    font-family: myfont;
+    font-family: "Libre Caslon Text", "Big Caslon", Caslon, serif;
+    font-weight:400;
+    line-height:1.4;
+    white-space:nowrap;
 }
 
-.nav-right a{
+.nav-link{
+    display:inline-flex;
+    align-items:center;
     text-decoration:none;
     color:#83acff;
     cursor:pointer;
 }
 
-.nav-right a.active{
+/* small bullet before each item */
+.nav-link::before{
+    content:"";
+    width:4px;
+    height:4px;
+    margin-right:10px;
+    border-radius:50%;
+    background:currentColor;
+}
+
+.nav-link.active{
     color:#000;
 }
 
-.nav-right a{
-    position:relative;
-    color:#83acff;
-    z-index:2;
+/* Scrolled: fade appears, paragraph disappears, nav stays centered */
+.topbar.scrolled::before{
+    opacity:1;
 }
 
-
+.topbar.scrolled .name-description{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
 
 /* PAGE SECTIONS */
 .page{
@@ -114,146 +161,302 @@ nav{
     gap:80px;
 }
 
-/* ABOUT TEXT */
-.about-text{
-    max-width:650px;
-    font-size:25px;
-    line-height:1.4;
-    margin-top: 20px;
-}
-.about-text span {
-    font-family: myfont;
+/* ABOUT PAGE — editorial layout */
+#about{
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 
-.about-text p{
-    margin-bottom:40px;
-    font-family: myfont2;
+/* Three balanced columns: portrait | bio + contact | education + experience */
+#about.page.active{
+    display:grid;
+    grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap:56px;
+    row-gap:48px;
+    align-items:start;
 }
 
-/* LINKS */
-.about-links{
-    margin-top:40px;
-    word-spacing: 30px;
+/* let the inner wrappers' children sit directly on the grid */
+.ab-left,
+.ab-intro{
+    display:contents;
 }
 
-.about-links a{
-    font-size:24px;
-    color:#83acff;
-    text-decoration:none;
-}
+.ab-portrait{ grid-column:1; grid-row:1 / span 2; }
+.ab-bio     { grid-column:2; grid-row:1; }
+.ab-contact { grid-column:2; grid-row:2; }
+.ab-right   { grid-column:3; grid-row:1 / span 2; }
 
-/* IMAGE */
-.about-image img{
-    width:400px;
-    height:auto;
+.ab-portrait{
+    width:100%;
+    aspect-ratio: 4 / 5;
     object-fit:cover;
-    margin-right: 120px;
-    border-radius: 3px;
+    border-radius:3px;
+    filter:grayscale(1);
+    transition:filter 0.4s ease;
+}
+.ab-portrait:hover{
+    filter:grayscale(0);
 }
 
+.ab-bio p{
+    font-family: "Libre Caslon Text", "Big Caslon", Caslon, serif;
+    font-weight:400;
+    font-size:clamp(15px, 1.15vw, 18px);
+    line-height:1.55;
+    color:#222;
+    margin-bottom:16px;
+    max-width:34em;
+}
+.ab-bio strong{
+    font-family: "Libre Caslon Text", "Big Caslon", Caslon, serif;
+    font-weight:400;
+    color:#83acff;
+}
 
+.ab-label{
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:18px;
+    letter-spacing:0.01em;
+}
 
-/* WORK PAGE — MATCHING REFERENCE */
+.ab-contact{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+}
 
+.ab-contact .ab-label{
+    flex-basis:100%;              /* label on its own line above the buttons */
+}
+
+/* contact links as soft grey pill buttons */
+.ab-contact a{
+    display:inline-flex;
+    align-items:center;
+    padding:8px 16px;
+    border-radius:999px;
+    background:#f1f1f1;
+    color:#111111;
+    font-size:13px;
+    text-decoration:none;
+    transition:background 0.2s ease, color 0.2s ease;
+}
+
+.ab-contact a:hover{
+    background:#83acff;
+    color:#ffffff;
+}
+
+.ab-right{
+    display:flex;
+    flex-direction:column;
+    gap:44px;
+}
+
+.ab-entry{
+    display:grid;
+    grid-template-columns: 100px 1fr;
+    gap:20px;
+    padding:12px 0;
+    border-top:1px solid #eee;
+}
+.ab-date{
+    font-size:10px;
+    line-height:1.5;
+    color:#888;
+    letter-spacing:0.04em;
+}
+.ab-entry strong{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+}
+.ab-entry span{
+    display:block;
+    font-size:12px;
+    color:#444;
+    margin-top:2px;
+}
+.ab-entry small{
+    display:block;
+    font-size:10px;
+    color:#888;
+    margin-top:3px;
+}
+
+/* WORK GRID LAYOUT — staggered 3-column grid with tags on the thumbnails */
 #work.page.active{
     display:block;
+    padding-top:60px;           /* breathing room between the header and the projects */
 }
 
-/* WORK GRID LAYOUT */
-
-#work.page.active{
-    display:block;
+/* Filter buttons, top right above the projects */
+.work-filters{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    gap:8px;
+    margin-bottom:24px;
 }
 
+.filter-btn{
+    font-family:"Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size:13px;
+    color:#111111;
+    background:#f1f1f1;
+    border:none;
+    border-radius:999px;
+    padding:8px 16px;
+    transition:background 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover{
+    background:#e4e4e4;
+}
+
+.filter-btn.active{
+    background:#83acff;
+    color:#ffffff;
+}
+
+/* cards fade in when a filter changes */
+.work-row.is-hidden{
+    display:none;
+}
+.work-row.fade-in{
+    animation:cardIn 0.4s ease both;
+}
+@keyframes cardIn{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:none; }
+}
+
+/* Masonry: each card takes its thumbnail's own proportions.
+   script.js sets the aspect ratio and how many 1px rows each card spans. */
 .work-list{
     display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap:20px 20px;   /* vertical / horizontal spacing */
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    grid-auto-rows:1px;
+    column-gap:20px;
+    row-gap:0;
 }
 
 .work-row{
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-}
-
-.work-row{
-    display:flex;
-    flex-direction:column;
+    position:relative;
+    align-self:start;
+    aspect-ratio:4 / 5;          /* placeholder until the image loads */
+    border-radius:6px;
+    overflow:hidden;
+    background:#f2f2f2;
 }
 
 .work-image{
-    order:1;
-}
-
-.work-text{
-    order:2;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-    text-decoration: none;
-    color: black;
-}
-
-
-/* LEFT TEXT */
-.work-text h3{
-    font-size:14px;
-    font-weight:500;
-    margin-bottom: 0px;
-    /* color:#ff1900; */
-}
-
-.work-text p{
-    font-size:13px;
-    line-height:1.5;
-    margin-bottom:10px;
-    max-width:100%;
-}
-
-.work-tags{
-    font-size:12px;
-    color:#777;
-}
-
-/* Hide descriptions by default */
-.work-description{
-    opacity:0;
-    max-height:0;
-    overflow:hidden;
-    transition:0.3s ease;
-}
-
-/* Show description when hovering project */
-.work-row:hover .work-description{
-    opacity:1;
-    max-height:200px;
-    margin-bottom:10px;
-}
-
-
-.work-text span{
-    font-size:12px;
-    line-height:1.6;
-    color:#999;
-}
-
-.work-image img{
-    width:100%;
-    height:420px;         /* consistent grid height */
-    object-fit:cover;     /* clean uniform layout */
-    border-radius:3px;
+    position:absolute;
+    inset:0;
     display:block;
 }
 
+.work-image img,
+.work-image video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:var(--focus, 50% 50%);   /* which part of the image stays in frame */
+    display:block;
+    transition:transform 0.6s cubic-bezier(.2,0,.2,1);
+}
+
+.work-row:hover .work-image img,
+.work-row:hover .work-image video{
+    transform:scale(1.03);
+}
+
+/* Overlay on each thumbnail: tags bottom left, name top left on hover */
+.work-text{
+    position:absolute;
+    inset:16px;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:flex-start;
+    font-family:"Archivo", "Helvetica Neue", Arial, sans-serif;
+    text-decoration:none;
+}
+
+.work-text h3,
+.work-tags span{
+    display:inline-flex;
+    align-items:center;
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:13px;
+    line-height:1.2;
+    white-space:nowrap;
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.14);
+}
+
+/* project name: top left, appears on hover */
+.work-text h3{
+    position:absolute;
+    top:0;
+    left:0;
+    font-weight:500;
+    color:#ffffff;
+    background:rgba(15,15,15,0.6);
+    opacity:0;
+    transform:translateY(-6px);
+    transition:opacity 0.3s ease, transform 0.3s ease;
+}
+
+.work-row:hover .work-text h3{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* tags: always visible, bottom left */
+.work-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.work-tags span{
+    font-weight:400;
+    color:rgba(255,255,255,0.85);
+    background:rgba(15,15,15,0.4);
+}
+
+/* show the first two tags; the rest stay in the HTML */
+.work-tags span:nth-child(n+3){
+    display:none;
+}
+
+/* descriptions stay in the HTML but aren't shown on the grid */
+.work-description{
+    display:none;
+}
+
+/* touch screens can't hover, so always show the name there */
+@media (hover: none){
+    .work-text h3{
+        opacity:1;
+        transform:none;
+    }
+}
 
 /* PLAY PAGE GRID */
-
 #play.page.active{
     display:block;
 }
 .play-grid img:nth-child(5n){
     transform: rotate(-1deg);
 }
-/* VIDEO GRID (top section) */
 
 .play-videos{
     display:grid;
@@ -273,24 +476,20 @@ nav{
     margin-bottom:20px;
 }
 
-/* Make videos + images behave the same */
 .play-grid img,
 .play-grid video{
     width:100%;
-    height:auto;          /* let it scale naturally */
-    object-fit:contain;   /* never crop */
+    height:auto;
+    object-fit:contain;
     display:block;
     border-radius:3px;
-    display:block;
     transition:0.3s ease;
     filter: saturate(1.2);
 }
 
-/* Optional subtle hover */
 .play-grid img:hover,
 .play-grid video:hover{
     transform:scale(1.03);
-    /* filter: saturate(0.5); */
 }
 
 .play-item {
@@ -308,106 +507,147 @@ nav{
 
 .play-caption {
     font-size: 12px;
-    color: #888;       /* soft grey */
+    color: #888;
     margin-top: 8px;
     letter-spacing: 0.5px;
 }
 
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .work-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
+@media (max-width: 600px) {
+    .work-list {
+        grid-template-columns: 1fr;
+    }
+    #work.page.active {
+        padding-top: 50px;
+    }
+    .work-filters {
+        justify-content: flex-start;
+    }
+    .work-row {
+        max-height: 520px;   /* keep tall cards from filling a whole phone screen */
+    }
+    .work-text h3,
+    .work-tags span {
+        font-size: 12px;
+        padding: 7px 13px;
+    }
+}
 
-/* NAVIGATION */
+@media (max-width: 900px) {
+    #about.page.active{
+        grid-template-columns:1fr;
+        grid-template-rows:none;
+        row-gap:40px;
+    }
+    .ab-portrait,
+    .ab-bio,
+    .ab-contact,
+    .ab-right{
+        grid-column:1;
+        grid-row:auto;
+    }
+    .ab-portrait{
+        max-width:320px;
+    }
+}
+
 @media (max-width: 800px) {
-    nav {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 15px;
-        gap: 20px;
+    :root {
+        --fade-h: 130px;
     }
-
+    .topbar {
+        padding: 20px 15px 20px 15px;
+    }
     .nav-right {
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .nav-name {
-        max-width: 100%;
+        top: 20px;
+        gap: 16px;
         font-size: 14px;
     }
-
+    .nav-link::before {
+        margin-right: 6px;
+    }
+    /* on phones the name and paragraph sit under the nav */
+    .nav-left {
+        max-width: 100%;
+        min-width: 0;
+        padding-top: 36px;
+    }
+    .nav-name {
+        font-size: 14px;
+    }
     .name-bold {
         font-size: 14px;
     }
-
     .nav-right a {
         font-size: 14px;
     }
-}
-@media (max-width: 800px) {
     .page.active {
         flex-direction: column;
         gap: 40px;
         padding: 15px;
     }
-
-    .about-text {
-        font-size: 18px;
-        max-width: 100%;
-    }
-
-    .about-image img {
-        width: 100%;
-        height: auto;
-        margin-right: 0;
-        display: none;
-    }
-
-    .about-links a {
-        font-size: 14px;
-        display: inline-block;
-        margin-bottom: 10px;
-    }
-}
-/* Work page columns */
-@media (max-width: 1000px) {
-    .work-list {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .work-row {
-        flex-direction: column;
-    }
-
-    .work-image img {
-        height: 300px; /* smaller on mobile */
-    }
-
-    .work-text h3 {
-        font-size: 14px;
-    }
-
-    .work-text p {
-        font-size: 12px;
-    }
-
-    .work-tags {
-        font-size: 12px;
-    }
-}
-@media (max-width: 800px) {
     .play-grid {
         column-count: 1;
         column-gap: 10px;
     }
+}
 
-    .play-item img,
-    .play-item video {
-        width: 100%;
-        height: auto;
+/* CUSTOM CURSOR */
+.cursor{
+    position:fixed;
+    top:0;
+    left:0;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#83acff;
+    pointer-events:none;
+    z-index:9999;
+    transform:translate(-50%, -50%);
+    transition:background 0.2s ease, opacity 0.2s ease;
+}
+
+/* over black/grey text: black dot (text inside turns blue) */
+.cursor.on-dark{
+    background:#000000;
+}
+
+/* over blue text: blue dot (text inside turns white) */
+.cursor.on-blue{
+    background:#83acff;
+}
+
+/* over images and videos: inverts whatever is underneath */
+.cursor.on-media{
+    background:#ffffff;
+    mix-blend-mode:difference;
+}
+
+.cursor.hidden{
+    opacity:0;
+}
+
+/* recolored copy of the text, shown only inside the dot */
+.cursor-lens{
+    pointer-events:none !important;
+}
+
+/* Hide the system cursor only on devices with a mouse */
+@media (pointer: fine){
+    *, *::before, *::after{
+        cursor:none !important;
     }
 }
-@media (max-width: 1000px) {
-    .work-row:first-child {
-        order: 10;
+
+/* No custom cursor on touch screens */
+@media (pointer: coarse){
+    .cursor{
+        display:none;
     }
 }

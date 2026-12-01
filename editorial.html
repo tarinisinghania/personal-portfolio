@@ -3,70 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Does the World Hate Your Favorite Brands Now? — Tarini Singhania</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
-    <link rel="stylesheet" href="lelabo.css">
+    <!-- shared site styles first (header, fonts, cursor), then the project-page layout -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css">
 </head>
-<body>
-<nav>
+<body class="project-page">
+
+<!-- HEADER: same as the home page -->
+<header class="topbar">
     <div class="nav-left">
-        <a href="index.html">
-            <span class="name-bold">Tarini Singhania</span>
-        </a>
+        <div class="nav-name">
+            <a class="name-bold" href="index.html">Tarini Singhania</a>
+        </div>
     </div>
 
-    <div class="nav-right">
-        <a href="index.html?page=play">Archive</a>
-        <a href="index.html?page=about">About</a>
-    </div>
-</nav>
+    <nav class="nav-right">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="index.html?page=play">Playground</a>
+        <a class="nav-link" href="index.html?page=about">About</a>
+    </nav>
 
-<section class="project-hero">
-
-    <div class="hero-left">
-        <img src="images/editorial/Bloomberg-Logo.jpg" alt="editorial Logo" class="project-logo">
-    </div>
-
-    <div class="hero-right">
-        <p class="project-description">
-            For this editorial illustration, I responded to Bloomberg Businessweek’s op-ed “Does the World Hate Your Favorite Brands Now?”, which examines the growing global resentment toward American corporations and the shifting emotional relationship consumers have with brands. I translated this tension into a live, code-based illustration that visualizes familiar brand symbols subtly fragmenting and drifting apart—mirroring the instability of trust and identity in a politically charged marketplace. Using code allowed the composition to feel dynamic and unsettled in its digital form, while the print adaptation freezes that same moment of tension into a static, reflective frame. The piece aims to evoke empathy for the everyday consumer caught between personal attachment and cultural backlash, highlighting how branding, nationalism, and emotion intersect in today’s global economy.<br>
-            <span>Softwares used: Html, CSS, Javascript & Adobe Illustrator</span>
-            
-        </p>
-    </div>
-
-</section>
+    <a class="next-link" href="gtsg.html">Next project &rarr;</a>
+</header>
 
 
-<section class="project-showcase">
+<main class="project">
 
-    <div class="showcase-container">
+    <!-- INTRO: title | details | description -->
+    <section class="project-intro">
 
-        <!-- UNSTRUCTURED / EDITORIAL SECTION -->
-        <div class="editorial-layout">
-            <div class="row single">
-                <video autoplay muted loop playsinline>
-                <source src="images/editorial/website.mp4" type="video/mp4">
-                </video>
-            </div>
-
-            <div class="row two">
-                <video autoplay muted loop playsinline>
-                <source src="images/editorial/insta.mp4" type="video/mp4">
-                </video>
-                <img src="images/editorial/mockup.png" alt="">
-            </div>
-
-            <div class="row two">
-                <img src="images/editorial/Bloomberg magazine.png" alt="">
-                <img src="images/editorial/bloomberg magazine mock up 3.png" alt="">
-            </div>
-
+        <div class="intro-title">
+            <h1 class="long-title">Does the World Hate Your Favorite Brands Now?</h1>
         </div>
 
-    </div>
+        <div class="intro-meta">
+            <div class="meta-block">
+                <p class="meta-label">Services</p>
+                <p>Creative Coding</p>
+                <p>Interactive Illustration</p>
+                <p>Editorial</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Tools</p>
+                <p>HTML, CSS, JavaScript</p>
+                <p>Adobe Illustrator</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Instructor</p>
+                <p>Talia Cotton</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Publication</p>
+                <p>Bloomberg Businessweek</p>
+                <p>Opinion</p>
+            </div>
+        </div>
 
-</section>
+        <div class="intro-description">
+            <p class="meta-label">Description</p>
+            <p>An editorial illustration for Bloomberg Businessweek&rsquo;s op-ed &ldquo;Does the World Hate Your Favorite Brands Now?&rdquo;, which looks at growing global resentment toward American corporations and the shifting emotional relationship people have with brands.</p>
+            <p>I turned that tension into a live, code-based illustration where familiar brand symbols slowly fragment and drift apart, mirroring the instability of trust and identity in a politically charged marketplace. In its digital form the piece stays dynamic and unsettled; the print version freezes that same moment of tension into a still, reflective frame.</p>
+            <p>The aim is to build empathy for the everyday consumer caught between personal attachment and cultural backlash, where branding, nationalism and emotion meet in today&rsquo;s global economy.</p>
+        </div>
+
+    </section>
+
+
+    <!-- THE LIVE ILLUSTRATION ON THE WEBSITE -->
+    <section class="block">
+        <!-- zoomed in so the browser window fills more of the frame -->
+        <div class="video-zoom">
+            <video src="images/editorial/website.mp4" autoplay muted loop playsinline preload="metadata"
+                   aria-label="The live illustration on the website"></video>
+        </div>
+    </section>
+
+
+    <!-- SOCIAL + MOCKUP -->
+    <section class="block">
+        <div class="row">
+            <video src="images/editorial/insta.mp4" autoplay muted loop playsinline preload="metadata"
+                   aria-label="Instagram version of the illustration"></video>
+            <img src="images/editorial/mockup.png" alt="Illustration mockup">
+        </div>
+    </section>
+
+
+    <!-- PRINT -->
+    <section class="block">
+        <div class="row">
+            <img src="images/editorial/Bloomberg magazine.png" alt="Print version in the magazine">
+            <img src="images/editorial/bloomberg magazine mock up 3.png" alt="Magazine mockup">
+        </div>
+    </section>
+
+</main>
+
+<!-- "Other projects" is added here automatically by script.js -->
 <script src="script.js"></script>
 </body>
 </html>

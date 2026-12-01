@@ -3,65 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mantra Merch — Tarini Singhania</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
-    <link rel="stylesheet" href="mantra.css">
+    <!-- shared site styles first (header, fonts, cursor), then the project-page layout -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css">
 </head>
-<body>
-<nav>
+<body class="project-page">
+
+<!-- HEADER: same as the home page -->
+<header class="topbar">
     <div class="nav-left">
-        <a href="index.html">
-            <span class="name-bold">Tarini Singhania</span>
-        </a>
+        <div class="nav-name">
+            <a class="name-bold" href="index.html">Tarini Singhania</a>
+        </div>
     </div>
 
-    <div class="nav-right">
-        <a href="index.html?page=play">Archive</a>
-        <a href="index.html?page=about">About</a>
-    </div>
-</nav>
+    <nav class="nav-right">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="index.html?page=play">Playground</a>
+        <a class="nav-link" href="index.html?page=about">About</a>
+    </nav>
 
-<section class="project-hero">
-
-    <div class="hero-left">
-        <img src="images/mantra/mantra.png" alt="mantra Logo" class="project-logo">
-    </div>
-
-    <div class="hero-right">
-        <p class="project-description">
-            This project transforms a personal mantra into wearable merchandise, combining thoughtful typography with expressive design. I chose the mantra "Here There" which conveys the idea of being in the present rather than staying in the past. To make it personal to me I decided to use Hindi which is the native language of India, for the word Here. My design stratergy was to replicate a maze using typography which symbolizes the feeling of being lost and confused which happens when you start going into your past.<br>
-            <span>Softwares used: Adobe Illustrator, Adobe Photoshop & <br> After Effects.</span>
-            
-        </p>
-    </div>
-
-</section>
+    <a class="next-link" href="lelabo.html">Next project &rarr;</a>
+</header>
 
 
-<section class="project-showcase">
+<main class="project">
 
-    <div class="showcase-container">
-        <!-- UNSTRUCTURED / EDITORIAL SECTION -->
-        <div class="editorial-layout">
-            <!-- 2 column -->
-            <div class="row three">
-                <img src="images/mantra/mock-up.jpg" alt="">
-                <img src="images/mantra/mantramerch.png" alt="">
-                <img src="images/mantra/mock-up2.jpg" alt="">
-            </div>
+    <!-- INTRO: title | details | description -->
+    <section class="project-intro">
 
-            <!-- Single centered -->
-
-            <!-- 3 column -->
-            <div class="row single">
-                <img src="images/mantra/mantramerchgif.gif" alt="">
-            </div>
-
+        <div class="intro-title">
+            <h1>Mantra Merch</h1>
         </div>
 
-    </div>
+        <div class="intro-meta">
+            <div class="meta-block">
+                <p class="meta-label">Services</p>
+                <p>Typography</p>
+                <p>Brand Identity</p>
+                <p>Illustration</p>
+                <p>Merchandise</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Tools</p>
+                <p>Adobe Illustrator</p>
+                <p>Adobe Photoshop</p>
+                <p>After Effects</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Instructor</p>
+                <p>Juliette Cezzar</p>
+            </div>
+        </div>
 
-</section>
+        <div class="intro-description">
+            <p class="meta-label">Description</p>
+            <p>This project turns a personal mantra into wearable merchandise, combining thoughtful typography with expressive design. The mantra I chose is &ldquo;Here There&rdquo;, the idea of being in the present rather than staying in the past.</p>
+            <p>To make it personal, I set the word &ldquo;Here&rdquo; in Hindi, the native language of India. The typography is built as a maze, symbolizing the feeling of being lost and confused that comes with getting pulled back into the past.</p>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURE: the mantra + the main mockup -->
+    <section class="block feature">
+        <figure class="feature-small">
+            <div class="logo-frame">
+                <img src="images/mantra/mantra.png" alt="Here There mantra lettering">
+            </div>
+        </figure>
+        <figure class="feature-large">
+            <img src="images/mantra/mock-up2.jpg" alt="Mantra merch mockup">
+        </figure>
+    </section>
+
+
+    <!-- PROCESS 1: the mantra in two languages, set in Fit and Fit Devanagari -->
+    <section class="block">
+        <img src="images/mantra/mantra-here-there.png" alt="Here There in Fit, and इधर उधर (idhar udhar) in Fit Devanagari">
+
+        <!-- translation -->
+        <div class="meaning-table">
+            <p class="meta-label">English</p>
+            <p class="meta-label">Hindi</p>
+            <p class="meta-label">Sounds like</p>
+            <p class="meta-label">Means</p>
+
+            <p>Here</p>
+            <p lang="hi">इधर</p>
+            <p><em>idhar</em></p>
+            <p>This side; the place I&rsquo;m standing in now.</p>
+
+            <p>There</p>
+            <p lang="hi">उधर</p>
+            <p><em>udhar</em></p>
+            <p>That side; the place I&rsquo;ve left behind.</p>
+        </div>
+
+        <div class="process-notes two">
+            <div>
+                <p class="meta-label">Together in English</p>
+                <p>&ldquo;Here There&rdquo;: to be in the present rather than staying in the past.</p>
+            </div>
+            <div>
+                <p class="meta-label">Together in Hindi</p>
+                <p><span lang="hi">इधर-उधर</span> (<em>idhar-udhar</em>): here and there, scattered, all over the place; a mind that wanders and can&rsquo;t stay still.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PROCESS 2: the typeface, Fit and Fit Devanagari side by side -->
+    <section class="block">
+        <img src="images/mantra/mantra-typeface.png" alt="Fit and Fit Devanagari shown side by side">
+
+        <!-- three notes under the alphabets -->
+        <div class="process-notes">
+            <div>
+                <p class="meta-label">What stays the same</p>
+                <p>The white space. At every width, the gaps inside and around each letter never change.</p>
+            </div>
+            <div>
+                <p class="meta-label">What changes</p>
+                <p>The letters. They stretch or squeeze to fill whatever space they&rsquo;re given.</p>
+            </div>
+            <div>
+                <p class="meta-label">What it became</p>
+                <p>A maze. The thin white cuts turned into the paths of the mantra.</p>
+            </div>
+        </div>
+
+        <!-- why this typeface -->
+        <div class="process-text">
+            <p class="meta-label">Why Fit</p>
+            <p>Fit is built on one rule: the white space inside and around each letter never changes, while the letters stretch or squeeze to fill whatever space they&rsquo;re given. It exists in both Latin and Devanagari, so English and Hindi share one structure instead of one script borrowing from the other.</p>
+            <p>That rule felt like being Indian in New York. I keep adjusting my width to fit into a new place, while something at my core stays fixed. The thin white cuts that run through Fit&rsquo;s letters became the paths of my maze: easy to get lost in, pulling between here and there, the way the mind drifts back to the place I left.</p>
+            <p class="process-credit">Typeface: Fit by David Jonathan Ross and Fit Devanagari by Kimya Gandhi (Mota Italic).</p>
+        </div>
+    </section>
+
+
+    <!-- MERCH -->
+    <!-- <section class="block">
+        <div class="row">
+            <img src="images/mantra/mantramerch.png" alt="Mantra merchandise">
+            <img src="images/mantra/mock-up2.jpg" alt="Tote bag mockup">
+        </div>
+    </section> -->
+
+
+    <!-- ANIMATION -->
+    <section class="block">
+        <img class="centered" src="images/mantra/mantramerchgif.gif" alt="Animated mantra">
+    </section>
+
+</main>
+
 <script src="script.js"></script>
 </body>
 </html>

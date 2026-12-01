@@ -1,312 +1,278 @@
-/* ========================= */
-/* FONTS                     */
-/* ========================= */
-@font-face {
-  font-family: myfont;
-  src: url(PPEiko-Medium.otf);
+/* =========================================================
+   FARE PROJECT PAGE
+   Loaded after styles.css, which already supplies the header,
+   fonts (Libre Caslon Text) and the custom cursor.
+   ========================================================= */
+
+:root{
+    --serif:"Libre Caslon Text", "Big Caslon", Caslon, serif;
+    --sans:-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --side:40px;            /* page margin, matches the header */
+    --gap:20px;             /* space between images */
 }
 
-@font-face {
-  font-family: myfont1;
-  src: url(PPEiko-LightItalic.otf);
-}
-
-@font-face {
-  font-family: myfont2;
-  src: url(PPEiko-Thin.otf);
-}
-
-/* ========================= */
-/* NAVIGATION                */
-/* ========================= */
-.nav-left{
-    padding:40px 100px;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-}
-
-.name-bold{
-    font-family: myfont;
-    font-size:16px;
-}
-
-.nav-right{
-    display:flex;
-    gap:40px;
-    font-size:16px;
-    font-family: myfont;
-    padding:40px 80px;
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 1000;
-}
-
-.nav-right a,
-.nav-left a {
+/* ---------- header tweaks for project pages ---------- */
+.project-page .name-bold{
     text-decoration:none;
+}
+
+.next-link{
+    position:absolute;
+    top:36px;
+    right:var(--side);
+    pointer-events:auto;
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.4;
+    color:#111111;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    text-decoration-thickness:1px;
+}
+
+.next-link:hover{
     color:#83acff;
-    cursor:pointer;
 }
 
-.nav-right a:hover,
-.nav-left a:hover {
-    opacity:0.6;
-    transition:0.2s ease;
+/* ---------- page ---------- */
+.project{
+    padding:0 var(--side) 80px var(--side);
 }
 
-/* ========================= */
-/* PROJECT HERO              */
-/* ========================= */
-.project-hero{
+/* ---------- intro: title | details | description ---------- */
+.project-intro{
+    display:grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.55fr) minmax(0, 1.3fr);
+    column-gap:40px;
+    align-items:start;
+    padding:110px 0 70px 0;
+}
+
+.intro-arrow{
+    display:block;
+    font-family:var(--serif);
+    font-size:28px;
+    line-height:1;
+    color:#9a9a9a;
+    margin-bottom:14px;
+}
+
+.intro-title h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(44px, 5.2vw, 80px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    color:#111111;
+}
+
+/* small grey labels + values, like the reference */
+.meta-label{
+    font-family:var(--sans);
+    font-size:11px;
+    color:#8a8a8a;
+    letter-spacing:0.01em;
+    margin-bottom:8px;
+}
+
+.intro-meta{
+    padding-top:42px;          /* lines up with the top of the title */
     display:flex;
-    justify-content:space-between;
-    padding:80px 120px;
-    min-height:70vh;
-    gap:40px;
-    flex-wrap: wrap;
+    flex-direction:column;
+    gap:26px;
 }
 
-.hero-left{
-    flex:1;
-    display:flex;
-    align-items:center;
+.meta-block p:not(.meta-label){
+    font-family:var(--sans);
+    font-size:13px;
+    line-height:1.5;
+    color:#111111;
 }
 
-.project-logo{
-    max-width:500px;
+.intro-description{
+    padding-top:42px;
+}
+
+.intro-description p:not(.meta-label){
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.6;
+    color:#222222;
+    max-width:36em;
+    margin-bottom:16px;
+}
+
+/* ---------- image blocks ---------- */
+.block{
+    margin-bottom:90px;
+}
+
+.block img{
+    display:block;
     width:100%;
     height:auto;
+    border-radius:4px;
 }
 
-.hero-right{
-    display: flex;
-    align-items: center;
-    width:420px;
-    flex:1;
+/* number under each block: (01), (02)… */
+.cap{
+    font-family:var(--sans);
+    font-size:20px;
+    font-weight:300;
+    color:#9a9a9a;
+    margin-top:12px;
 }
 
-.project-description{
-    font-size:18px;
-    line-height:1.7;
-    margin-bottom:30px;
-}
-
-.project-description span{
-    color:#999;
-    font-size:16px;
-}
-
-/* ========================= */
-/* PROJECT SHOWCASE           */
-/* ========================= */
-.project-showcase{
-    padding:0 120px 50px 120px;
-}
-
-.showcase-container{
-    display:flex;
-    flex-direction:column;
-    gap:100px;
-}
-
-/* ========================= */
-/* STRUCTURED GRID           */
-/* ========================= */
-.structured-grid{
+/* (01) small + large */
+.feature{
     display:grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap:40px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+    gap:var(--gap);
+    align-items:start;
 }
 
-.structured-grid img{
+.logo-frame{
+    aspect-ratio:1 / 1;
+    background:#f3f2ef;
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:14%;
+}
+
+.feature .logo-frame img{
     width:100%;
     height:100%;
+    object-fit:contain;
+    border-radius:0;
+}
+
+.feature-large img{
+    aspect-ratio:4 / 3;
     object-fit:cover;
-    border-radius:3px;
 }
 
-/* ========================= */
-/* EDITORIAL LAYOUT          */
-/* ========================= */
-.editorial-layout{
-    display:flex;
-    flex-direction:column;
-    gap:40px;
+/* (02) the 12 logo states */
+.logo-grid{
+    display:grid;
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    gap:var(--gap);
 }
 
+/* rows of images */
 .row{
     display:grid;
-    gap:20px;
-}
-
-.row img{
-    width:100%;
-    border-radius:3px;
-    object-fit:cover;
-}
-
-.row.three{
-    grid-template-columns: repeat(3, 1fr);
+    gap:var(--gap);
+    align-items:start;
 }
 
 .row.two{
-    grid-template-columns: repeat(2, 1fr);
-    align-items: stretch;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
 }
 
-.row.two img{ 
-    height: 550px; /* You can adjust this */ 
-    width: auto; 
-    object-fit: contain; 
+.row.device{
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items:end;
 }
 
-.row.single{
-    grid-template-columns: 1fr;
+.centered-cap{
     max-width:900px;
-    margin:0 auto;
+    margin-left:auto;
+    margin-right:auto;
 }
 
-/* ========================= */
-/* RELATED PROJECTS SECTION   */
-/* ========================= */
-.related-projects {
-    margin-top: 20px;
-    padding: 80px 40px;
-    border-top: 1px solid #eee;
+/* ---------- other projects (added by script.js) ---------- */
+.related-projects{
+    margin:0 var(--side);
+    padding:60px 0 100px 0;
+    border-top:1px solid #ececec;
 }
 
-.related-projects h3 {
-    font-family: myfont;
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 40px;
-    color: #111;
+.related-projects h3{
+    font-family:var(--sans);
+    font-size:12px;
+    font-weight:600;
+    color:#111111;
+    margin-bottom:24px;
 }
 
-.related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+.related-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:var(--gap);
 }
 
-.related-item {
-    text-decoration: none;
-    color: black;
-    display: block;
-    transition: transform 0.3s ease;
+.related-item{
+    display:block;
+    text-decoration:none;
 }
 
-.related-item img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 3px;
-    transition: transform 0.5s ease;
+.related-item img{
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+    border-radius:4px;
+    transition:transform 0.6s cubic-bezier(.2,0,.2,1);
 }
 
-.related-item:hover img {
-    transform: scale(1.03);
+.related-item:hover img{
+    transform:scale(1.02);
 }
 
-.related-item p {
-    margin-top: 16px;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    color: #111;
+.related-item p{
+    margin-top:12px;
+    font-family:var(--serif);
+    font-size:16px;
+    color:#111111;
 }
 
-/* ========================= */
-/* RESPONSIVE MEDIA QUERIES  */
-/* ========================= */
-
-/* Medium screens */
-@media (max-width: 1200px){
-    .project-showcase{
-        padding:0 60px 120px 60px;
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px){
+    .project-intro{
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        row-gap:40px;
     }
-    .showcase-container{
-        padding:50px;
+    .intro-title{
+        grid-column:1 / -1;
     }
-    .structured-grid{
-        grid-template-columns: repeat(2, 1fr);
+    .intro-meta,
+    .intro-description{
+        padding-top:0;
     }
-    .row.three{
-        grid-template-columns: repeat(2, 1fr);
+    .logo-grid{
+        grid-template-columns:repeat(4, minmax(0, 1fr));
     }
 }
 
-/* Tablets / small laptops */
-@media (max-width: 768px){
-    .project-showcase{
-        padding:0 30px 100px 30px;
+@media (max-width: 800px){
+    :root{
+        --side:15px;
+        --gap:12px;
     }
-    .showcase-container{
-        padding:40px;
-        gap:70px;
+    .next-link{
+        display:none;          /* header is tight on phones */
     }
-    .structured-grid,
-    .row.three,
-    .row.two{
-        grid-template-columns: 1fr;
+    .project-intro{
+        grid-template-columns:1fr;
+        padding:50px 0 50px 0;
     }
-    .row.single{
-        max-width:100%;
+    .feature,
+    .row.two,
+    .row.device{
+        grid-template-columns:1fr;
     }
-    .project-hero{
-        flex-direction: column;
-        gap:30px;
-        padding:50px 20px;
+    .logo-grid{
+        grid-template-columns:repeat(3, minmax(0, 1fr));
     }
-    .hero-right{
-        width:100%;
+    .block{
+        margin-bottom:60px;
     }
-}
-
-/* Mobile */
-@media (max-width: 480px){
-    .project-hero{
-        padding:40px 15px;
-        min-height:auto;
-    }
-    .project-description{
+    .cap{
         font-size:16px;
     }
-    .project-description span{
-        font-size:14px;
-    }
-    .related-projects{
-        padding:40px 20px;
-    }
     .related-grid{
-        grid-template-columns: 1fr;
-        gap:20px;
-    }
-    .related-item img{
-        height: 200px;
-    }
-    .related-item p{
-        font-size:12px;
-    }
-}
-
-/* Navigation adjustments for mobile */
-@media (max-width: 800px){
-    .nav-left, .nav-right{
-        position: static;
-        padding: 20px;
-    }
-    .nav-right{
-        gap:20px;
-        flex-wrap: wrap;
-    }
-    .name-bold{
-        font-size:14px;
-    }
-    .nav-right a{
-        font-size:14px;
+        grid-template-columns:1fr;
     }
 }

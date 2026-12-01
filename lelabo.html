@@ -3,61 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Le Labo — Tarini Singhania</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
-    <link rel="stylesheet" href="lelabo.css">
+    <!-- shared site styles first (header, fonts, cursor), then the project-page layout -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css">
 </head>
-<body>
-<nav>
+<body class="project-page">
+
+<!-- HEADER: same as the home page -->
+<header class="topbar">
     <div class="nav-left">
-        <a href="index.html">
-            <span class="name-bold">Tarini Singhania</span>
-        </a>
-    </div>
-
-    <div class="nav-right">
-        <a href="index.html?page=play">Archive</a>
-        <a href="index.html?page=about">About</a>
-    </div>
-</nav>
-
-<section class="project-hero">
-
-    <div class="hero-left">
-        <img src="images/lelabo/lelabologo.jpg" alt="lelabo Logo" class="project-logo">
-    </div>
-
-    <div class="hero-right">
-        <p class="project-description">
-            For this project, I reimagined the packaging system for Le Labo, a fragrance house known for its minimalist aesthetic and emphasis on craft, personalization, and sensory depth. Rather than treating each perfume as a static label, I designed an automated visual system that translates each scent’s inherent data—such as scent family, intensity, longevity, and key notes—into a dynamic, generative label. The system uses structured data to produce unique compositions that visually embody the sensory profile of each fragrance, allowing the packaging to function as both information and experience. Inspired by Le Labo’s laboratory-style typography and raw materiality, my design maintains the brand’s utilitarian tone while introducing a data-driven layer that makes the invisible qualities of scent visible. The result is a cohesive yet flexible packaging set that can expand infinitely as new fragrances are added, reinforcing both individuality and system consistency.<br>
-            <span>Softwares used: Html, CSS, Javascript, Adobe Illustrator & Adobe Photoshop.</span>
-            
-        </p>
-    </div>
-
-</section>
-
-
-<section class="project-showcase">
-
-    <div class="showcase-container">
-        <!-- UNSTRUCTURED / EDITORIAL SECTION -->
-        <div class="editorial-layout">
-        <div class="structured-grid">
-            <img src="images/lelabo/label.png" alt="">
-            <img src="images/lelabo/legend.png" alt="">
-            <img src="images/lelabo/mockup1.png" alt="">
-            <img src="images/lelabo/mockup2.png" alt="">
+        <div class="nav-name">
+            <a class="name-bold" href="index.html">Tarini Singhania</a>
         </div>
-        <div class="row single">
-            <img src="images/packaging.png" alt="">
+    </div>
+
+    <nav class="nav-right">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="index.html?page=play">Playground</a>
+        <a class="nav-link" href="index.html?page=about">About</a>
+    </nav>
+
+    <a class="next-link" href="cookie.html">Next project &rarr;</a>
+</header>
+
+
+<main class="project">
+
+    <!-- INTRO: title | details | description -->
+    <section class="project-intro">
+
+        <div class="intro-title">
+            <h1>Le Labo</h1>
         </div>
 
+        <div class="intro-meta">
+            <div class="meta-block">
+                <p class="meta-label">Services</p>
+                <p>Creative Coding</p>
+                <p>Packaging Design</p>
+                <p>Brand Identity</p>
+                <p>Data Visualization</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Tools</p>
+                <p>HTML, CSS, JavaScript</p>
+                <p>Adobe Illustrator</p>
+                <p>Adobe Photoshop</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Instructor</p>
+                <p>Talia Cotton</p>
+            </div>
         </div>
 
-    </div>
+        <div class="intro-description">
+            <p class="meta-label">Description</p>
+            <p>I reimagined the packaging system for Le Labo, a fragrance house known for its minimalist aesthetic and its emphasis on craft, personalization and sensory depth.</p>
+            <p>Rather than giving each perfume a static label, I designed an automated system that turns each scent&rsquo;s data (scent family, intensity, longevity and key notes) into a generative label. Every fragrance gets a unique composition that visually embodies its sensory profile, so the packaging works as both information and experience.</p>
+            <p>Inspired by Le Labo&rsquo;s laboratory-style typography, the label is cut back to its essentials: just the perfume&rsquo;s name and the volume line, with the scent&rsquo;s data shaping how the name appears. The legend moves onto the box, so the code behind every label travels with the bottle. The result is a cohesive but flexible set that can grow endlessly, since each new fragrance added to the sheet generates its own label.</p>
+        </div>
 
-</section>
+    </section>
+
+
+    <!-- FEATURE: logo + the bottle -->
+    <section class="block feature">
+        <figure class="feature-small">
+            <div class="logo-frame">
+                <!-- <img src="images/lelabo/rose.png" alt="Le Labo logo"> -->
+                <video src="images/lelabo/lelabo-labels-stopmotion-card.mp4" poster="images/lelabo/lelabo-labels-stopmotion-card.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Le labo"></video>
+            </div>
+        </figure>
+        <figure class="feature-large">
+            <img src="images/lelabo/bottle.jpg" alt="Le Labo bottle with a generative label">
+        </figure>
+    </section>
+
+
+    <!-- THE SYSTEM: label + legend -->
+    <section class="block">
+        <div class="row">
+            <img src="images/lelabo/mockup-santal-33-card.jpg" alt="Generative label">
+            <img src="images/lelabo/legend.png" alt="Legend explaining how scent data maps to the label">
+        </div>
+    </section>
+
+
+    <!-- MOCKUPS -->
+    <section class="block">
+        <div class="row">
+            <!-- <img src="images/lelabo/mockup-santal-33-card.jpg" alt="Packaging mockup"> -->
+            <img src="images/lelabo/mockup-lelabo-row.jpg" alt="Packaging mockup">
+        </div>
+    </section>
+
+        <!-- INSTAGRAM: stories + posts, video last -->
+    <!-- INSTAGRAM: stories + posts, video last -->
+    <section class="block">
+        <div class="insta-grid">
+            <img src="images/lelabo/story-1-instagram.png" alt="Instagram story: every scent writes its own label">
+            <img src="images/lelabo/instagram-post.png" alt="Instagram post: box with the legend and a Rose bottle">
+            <video src="images/lelabo/story-labels-stopmotion-instagram.mp4" poster="images/lelabo/story-3.png"
+                   autoplay muted loop playsinline preload="metadata"
+                   aria-label="Instagram story cycling through the generative labels"></video>
+        </div>
+    </section>
+
+</main>
+
+<!-- "Other projects" is added here automatically by script.js -->
 <script src="script.js"></script>
 </body>
 </html>

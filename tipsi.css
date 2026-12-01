@@ -1,8 +1,3 @@
-body {
-    background-color: rgb(1, 1, 58);
-}
-/* NAVIGATION — PROJECT PAGES */
-
 @font-face {
   font-family: myfont;
   src: url(PPEiko-Medium.otf);
@@ -18,49 +13,6 @@ body {
   src: url(PPEiko-Thin.otf);
 }
 
-.nav-left{
-    /* display:flex;
-    justify-content:space-between;
-    align-items:flex-start; */
-    padding:40px 100px;
-    position: fixed;
-    top: 0;
-    left: 0;
-}
-
-/* .nav-name{
-    text-decoration:none;
-    color:white;
-} */
-
-.name-bold{
-    font-family: myfont;
-    font-size:16px;
-}
-
-.nav-right{
-    display:flex;
-    gap:40px;
-    font-size:16px;
-    font-family: myfont;
-    padding:40px 80px;
-    position: fixed;
-    top: 0;
-    right: 0;
-}
-
-.nav-right a,
-.nav-left a {
-    text-decoration:none;
-    color:#83acff;
-    cursor:pointer;
-}
-
-.nav-right a:hover,
-.nav-left a:hover {
-    opacity:0.6;
-    transition:0.2s ease;
-}
 
 
 
@@ -438,22 +390,6 @@ body {
         overflow-x:hidden;
     }
 
-    /* Navigation */
-    .nav-left,
-    .nav-right{
-        position:static;
-        padding:15px;
-    }
-
-    .nav-right{
-        gap:15px;
-        justify-content:flex-start;
-    }
-
-    .name-bold,
-    .nav-right a{
-        font-size:14px;
-    }
 
     /* Hero */
     .project-hero{
@@ -542,70 +478,6 @@ body {
         font-size:12px;
     }
 }
-body {
-    background: linear-gradient(
-        to bottom,
-        #061b3a 0%,       /* very dark navy top */
-        #007BFF 2%,      /* deep blue */
-        #4d8bd8 4%,      /* light blue band (top 1/4 of page) */
-        #cfe4ff 5%,      /* very light blue */
-        #ffffff 6%      /* white bottom */
-    );
-}
-
-/* --- Related Projects Section --- */
-
-.related-projects {
-    margin-top: 20px;
-    padding: 80px 40px;
-    border-top: 1px solid #eee;
-}
-
-.related-projects h3 {
-    font-family: myfont;
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 40px;
-    color: #111;
-}
-
-/* Grid Layout Instead of Flex */
-.related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-}
-
-/* Each Project */
-.related-item {
-    text-decoration: none;
-    color: black;
-    display: block;
-    transition: transform 0.3s ease;
-}
-
-/* Image Styling */
-.related-item img {
-    width: 100%;
-    height: 320px; /* Bigger + more impactful */
-    object-fit: cover;
-    border-radius: 3px;
-    transition: transform 0.5s ease;
-}
-
-/* Hover Effect */
-.related-item:hover img {
-    transform: scale(1.03);
-}
-
-/* Title */
-.related-item p {
-    margin-top: 16px;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    color: #111;
-}
 
 /* =========================
    MOBILE FIXES
@@ -616,17 +488,6 @@ body {
         overflow-x:hidden;
     }
 
-    /* Navigation */
-    .nav-left,
-    .nav-right{
-        position:relative;
-        padding:20px;
-    }
-
-    .nav-right{
-        gap:20px;
-        margin-top:10px;
-    }
 
     /* Main grid */
     .grid-container{
@@ -736,7 +597,7 @@ body {
     }
 
     /* Typography */
-    h1{
+    .item4 h1{
         font-size:1.5rem;
     }
 
@@ -757,5 +618,131 @@ body {
     /* Hide arrow */
     .arrow{
         display:none;
+    }
+}
+
+/* =========================================================
+   STOP THE PAGE MOVING SIDEWAYS
+   Several images had a width (e.g. 95%) PLUS a left margin
+   (e.g. 120px), which made them wider than the screen.
+   They're now centred instead, and nothing can be wider
+   than the page.
+   ========================================================= */
+html,
+body{
+    max-width:100%;
+    overflow-x:hidden;               /* older browsers */
+}
+@supports (overflow-x: clip){
+    html,
+    body{ overflow-x:clip; }          /* same, without breaking sticky/fixed elements */
+}
+
+img{
+    max-width:100%;
+}
+
+/* centre the section images instead of pushing them right */
+.competitor-analysis img,
+.personas img,
+.empathymap img,
+.journey img,
+.ia img,
+.wireframes img,
+.usertestings img,
+.feedback img,
+.solutions img,
+.personality img,
+.brandpositioning img,
+.mockup2 img{
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* the full-width ones were 100% wide + 120px margin */
+.competitor-analysis img,
+.solutions img{
+    width:90%;
+}
+
+/* fixed 500px boxes could stick out on smaller screens */
+.item5,
+.competitor-analysis p{
+    width:auto;
+    max-width:500px;
+}
+
+.grid-container,
+.image,
+.column2,
+.key-grid{
+    max-width:100%;
+    box-sizing:border-box;
+}
+
+.image > div,
+.column2 > div,
+.grid-container > div{
+    min-width:0;                      /* let grid columns shrink instead of overflowing */
+}
+
+
+/* =========================================================
+   BLUE GRADIENT AT THE TOP OF THE PAGE
+   Dark navy behind the header, bright blue behind the intro,
+   fading to white as the mockups begin.
+   ========================================================= */
+body.tipsi-page{
+    background-color:#ffffff;
+    background-image:linear-gradient(
+        to bottom,
+        #061b3a 0px,      /* very dark navy */
+        #007BFF 240px,    /* deep blue */
+        #4d8bd8 440px,    /* light blue */
+        #cfe4ff 580px,    /* very light blue */
+        #ffffff 720px     /* white */
+    );
+    background-repeat:no-repeat;
+}
+
+/* light text while it sits on the blue */
+.tipsi-page .topbar:not(.scrolled) .nav-link.active,
+.tipsi-page .topbar:not(.scrolled) .next-link{
+    color:#ffffff;
+}
+.tipsi-page .topbar:not(.scrolled) .next-link:hover{
+    color:#B7DAFF;
+}
+.tipsi-page .topbar:not(.scrolled) .name-bold{
+    color:#B7DAFF;
+}
+
+.tipsi-page .intro-title h1{
+    color:#B7DAFF;
+}
+.tipsi-page .project-intro .meta-label{
+    color:rgba(255,255,255,0.7);
+}
+.tipsi-page .meta-block p:not(.meta-label),
+.tipsi-page .intro-description p:not(.meta-label){
+    color:#ffffff;
+}
+
+/* the header's white fade only shows once you scroll past the blue */
+.tipsi-page .topbar::before{
+    transition:opacity 0.4s ease;
+}
+
+@media (max-width: 800px){
+    body.tipsi-page{
+        background-image:linear-gradient(
+            to bottom,
+            #061b3a 0px,
+            #007BFF 300px,
+            #4d8bd8 700px,      /* keeps the longer stacked text on blue */
+            #cfe4ff 880px,
+            #ffffff 1020px
+        );
     }
 }

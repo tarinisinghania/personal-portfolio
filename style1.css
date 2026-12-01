@@ -1,0 +1,417 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+@font-face {
+    font-family: myfont;
+    src: url(PPEiko-Medium.otf);
+}
+
+@font-face {
+    font-family: myfont1;
+    src: url(PPEiko-LightItalic.otf);
+}
+
+@font-face {
+    font-family: myfont2;
+    src: url(PPEiko-Thin.otf);
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+    cursor:none;
+}
+
+body.transitioning{
+    background:#111;
+}
+
+/* =========================
+   CUSTOM CURSOR
+========================= */
+
+.cursor{
+    position:fixed;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:#fff;
+    pointer-events:none;
+    z-index:99999;
+    transform:translate(-50%,-50%);
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.cursor.hover{
+    background:#000;
+    transform:translate(-50%,-50%) scale(1.5);
+}
+
+/* =========================
+   PAGE TRANSITIONS
+========================= */
+
+.page{
+    opacity:0;
+    transition:0.4s ease;
+    display:none;
+    padding:40px 40px 120px 40px;
+}
+
+.page.active{
+    opacity:1;
+}
+
+.page.active{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:80px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:40px;
+}
+
+.nav-name{
+    font-size:15px;
+    line-height:1.4;
+    max-width:550px;
+    cursor:pointer;
+}
+
+.name-bold{
+    color:#fff;
+    font-family:myfont;
+    font-size:16px;
+}
+
+.name-description{
+    font-family:myfont2;
+    color:#b5b5b5;
+}
+
+.nav-right{
+    display:flex;
+    gap:200px;
+    font-size:16px;
+    font-family:myfont;
+}
+
+.nav-right a{
+    text-decoration:none;
+    color:#fff;
+    transition:.3s ease;
+    cursor:none;
+}
+
+.nav-right a.active{
+    color:#888;
+}
+
+.nav-right a:hover{
+    /* background:#fff;
+    color:#000; */
+    padding:2px 6px;
+}
+
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about-text{
+    max-width:650px;
+    font-size:25px;
+    line-height:1.4;
+    margin-top:20px;
+}
+
+.about-text span{
+    font-family:myfont;
+}
+
+.about-text p{
+    margin-bottom:40px;
+    font-family:myfont2;
+}
+
+.about-links{
+    margin-top:40px;
+    word-spacing:30px;
+}
+
+.about-links a{
+    font-size:24px;
+    color:#fff;
+    text-decoration:none;
+    transition:.3s ease;
+}
+
+.about-links a:hover{
+    /* background:#fff;
+    color:#000; */
+    padding:2px 6px;
+}
+
+.about-image img{
+    width:400px;
+    height:auto;
+    object-fit:cover;
+    margin-right:120px;
+    border-radius:3px;
+    filter:grayscale(100%);
+    transition:.4s ease;
+}
+
+.about-image img:hover{
+    filter:grayscale(0%);
+}
+
+/* =========================
+   WORK PAGE
+========================= */
+
+#work.page.active{
+    display:block;
+}
+
+.work-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.work-row{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.work-image{
+    order:1;
+}
+
+.work-text{
+    order:2;
+    text-decoration:none;
+    color:#fff;
+    transition:.3s ease;
+}
+
+.work-text h3{
+    font-size:14px;
+    font-weight:500;
+    margin-bottom:0;
+}
+
+.work-text p{
+    font-size:13px;
+    line-height:1.5;
+    margin-bottom:10px;
+}
+
+.work-tags{
+    font-size:12px;
+    color:#888;
+}
+
+.work-description{
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:.3s ease;
+}
+
+.work-row:hover .work-description{
+    opacity:1;
+    max-height:200px;
+}
+
+.work-row:hover .work-text{
+    /* background:#fff;
+    color:#000; */
+    padding:12px;
+}
+
+.work-row:hover .work-tags{
+    color:#444;
+}
+
+.work-image img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:3px;
+    display:block;
+    transition:.4s ease;
+    filter:grayscale(50%);
+}
+
+.work-row:hover img{
+    filter:grayscale(0%);
+    opacity:.95;
+}
+
+/* =========================
+   PLAY PAGE
+========================= */
+
+#play.page.active{
+    display:block;
+}
+
+.play-videos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.play-grid{
+    column-count:3;
+    column-gap:20px;
+}
+
+.play-grid > *{
+    break-inside:avoid;
+    margin-bottom:20px;
+}
+
+.play-item{
+    display:flex;
+    flex-direction:column;
+}
+
+.play-item img,
+.play-item video{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:3px;
+    transition:.4s ease;
+    /* filter:grayscale(100%); */
+}
+
+.play-item:hover img,
+.play-item:hover video{
+    filter:grayscale(0%);
+    transform:scale(1.02);
+}
+
+.play-caption{
+    font-size:12px;
+    color:#888;
+    margin-top:8px;
+    letter-spacing:.5px;
+}
+
+/* =========================
+   IMAGE ROTATIONS
+========================= */
+
+.play-grid img:nth-child(5n){
+    transform:rotate(-1deg);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:1000px){
+
+    .work-list{
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    .work-image img{
+        height:300px;
+    }
+
+    .work-row:first-child{
+        order:10;
+    }
+}
+
+@media (max-width:800px){
+
+    nav{
+        flex-direction:column;
+        align-items:flex-start;
+        padding:15px;
+        gap:20px;
+    }
+
+    .nav-right{
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+    .nav-name{
+        max-width:100%;
+        font-size:14px;
+    }
+
+    .name-bold{
+        font-size:14px;
+    }
+
+    .nav-right a{
+        font-size:14px;
+    }
+
+    .page.active{
+        flex-direction:column;
+        gap:40px;
+        padding:15px;
+    }
+
+    .about-text{
+        font-size:18px;
+        max-width:100%;
+    }
+
+    .about-image img{
+        width:100%;
+        margin-right:0;
+        display:none;
+    }
+
+    .about-links a{
+        font-size:14px;
+        display:inline-block;
+        margin-bottom:10px;
+    }
+
+    .play-grid{
+        column-count:1;
+        column-gap:10px;
+    }
+
+    .play-item img,
+    .play-item video{
+        width:100%;
+        height:auto;
+    }
+}

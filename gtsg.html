@@ -3,66 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Go Touch Some Grass — Tarini Singhania</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
-    <link rel="stylesheet" href="gtsg.css">
+    <!-- shared site styles first (header, fonts, cursor), then the project-page layout -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css">
 </head>
-<body>
-<nav>
+<body class="project-page">
+
+<!-- HEADER: same as the home page -->
+<header class="topbar">
     <div class="nav-left">
-        <a href="index.html">
-            <span class="name-bold">Tarini Singhania</span>
-        </a>
+        <div class="nav-name">
+            <a class="name-bold" href="index.html">Tarini Singhania</a>
+        </div>
     </div>
 
-    <div class="nav-right">
-        <a href="index.html?page=play">Archive</a>
-        <a href="index.html?page=about">About</a>
-    </div>
-</nav>
+    <nav class="nav-right">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="index.html?page=play">Playground</a>
+        <a class="nav-link" href="index.html?page=about">About</a>
+    </nav>
 
-<section class="project-hero">
-
-    <div class="hero-left">
-        <h1>go touch <br> <span>some grass</span></h1>
-    </div>
-
-    <div class="hero-right">
-        <p class="project-description">
-            The website is designed as a digital sanctuary for college students in New York, offering them a much-needed breather from academic stress through thoughtfully curated (according to college calendars) getaway ideas.<br>
-            <span>Softwares used: Html, CSS, Javascript, Adobe Illustrator & Adobe Photoshop.</span>
-            <br>
-            <br>
-            <a href="https://singt426.interactive.rodeo/project3/home.html">Visit the website!</a> <br>
-            
-        </p>
-    </div>
-
-</section>
+    <a class="next-link" href="mantra.html">Next project &rarr;</a>
+</header>
 
 
-<section class="project-showcase">
+<main class="project">
 
-    <div class="showcase-container">
-        <!-- UNSTRUCTURED / EDITORIAL SECTION -->
-        <div class="editorial-layout">
-            <!-- 2 column -->
-            <div class="row two">
-                <img src="images/gtsg/artifact.png" alt="">
-                        <video autoplay muted loop playsinline>
-            <source src="images/gtsg/gtsg.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-            </div>
+    <!-- INTRO: title | details | description -->
+    <section class="project-intro">
 
-            <!-- <div class="row single">
-                <img src="images/mantra/mantramerchgif.gif" alt="">
-            </div> -->
-
+        <div class="intro-title">
+            <h1>Go Touch Some Grass</h1>
         </div>
 
-    </div>
+        <div class="intro-meta">
+            <div class="meta-block">
+                <p class="meta-label">Services</p>
+                <p>Web Design</p>
+                <p>Creative Coding</p>
+                <p>Community Design</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Tools</p>
+                <p>HTML, CSS, JavaScript</p>
+                <p>Adobe Illustrator</p>
+                <p>Adobe Photoshop</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Instructor</p>
+                <p>Bryant Wells</p>
+            </div>
+        </div>
 
-</section>
+        <div class="intro-description">
+            <p class="meta-label">Description</p>
+            <p>A website designed as a digital sanctuary for college students in New York. It offers a much-needed breather from academic stress through getaway ideas curated around the college calendar.</p>
+            <a class="visit-link" href="https://singt426.interactive.rodeo/project3/home.html" target="_blank" rel="noopener">Visit the website &nearr;</a>
+        </div>
+
+    </section>
+
+
+    <!-- POSTER + SITE WALKTHROUGH -->
+    <section class="block">
+        <div class="row">
+            <img src="images/gtsg/artifact.png" alt="Go Touch Some Grass poster">
+            <video src="images/gtsg/gtsg.mp4" autoplay muted loop playsinline preload="metadata"
+                   aria-label="Walkthrough of the website"></video>
+        </div>
+    </section>
+
+</main>
+
+<!-- "Other projects" is added here automatically by script.js -->
 <script src="script.js"></script>
 </body>
 </html>

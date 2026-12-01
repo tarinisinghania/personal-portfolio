@@ -1,0 +1,492 @@
+/* =========================================================
+   PROJECT PAGE (used by fare.html; reusable for other projects)
+   Loaded after styles.css, which already supplies the header,
+   fonts (Libre Caslon Text) and the custom cursor.
+   ========================================================= */
+
+:root{
+    --serif:"Libre Caslon Text", "Big Caslon", Caslon, serif;
+    --sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+    --side:40px;            /* page margin, matches the header */
+    --gap:20px;             /* space between images */
+}
+
+/* ---------- header tweaks for project pages ---------- */
+.project-page .name-bold{
+    text-decoration:none;
+}
+
+.next-link{
+    position:absolute;
+    top:36px;
+    right:var(--side);
+    pointer-events:auto;
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.4;
+    color:#111111;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    text-decoration-thickness:1px;
+}
+
+.next-link:hover{
+    color:#83acff;
+}
+
+/* ---------- page ---------- */
+.project{
+    padding:0 var(--side) 80px var(--side);
+}
+
+/* ---------- intro: title | details | description ---------- */
+.project-intro{
+    display:grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.55fr) minmax(0, 1.3fr);
+    column-gap:40px;
+    align-items:start;
+    padding:110px 0 70px 0;
+}
+
+.intro-title h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(44px, 5.2vw, 80px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    color:#111111;
+}
+
+/* longer titles (e.g. an article headline) set a little smaller */
+.intro-title h1.long-title{
+    font-size:clamp(36px, 3.6vw, 58px);
+    line-height:1.08;
+}
+
+/* small grey labels + values, like the reference */
+.meta-label{
+    font-family:var(--sans);
+    font-size:11px;
+    color:#8a8a8a;
+    letter-spacing:0.01em;
+    margin-bottom:8px;
+}
+
+.intro-meta{
+    padding-top:12px;          /* lines up with the top of the title */
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+}
+
+.meta-block p:not(.meta-label){
+    font-family:var(--sans);
+    font-size:13px;
+    line-height:1.5;
+    color:#111111;
+}
+
+.intro-description{
+    padding-top:12px;
+}
+
+.intro-description p:not(.meta-label){
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.6;
+    color:#222222;
+    max-width:36em;
+    margin-bottom:16px;
+}
+
+/* "Visit the website" button under a description */
+.visit-link{
+    display:inline-flex;
+    align-items:center;
+    margin-top:8px;
+    padding:9px 18px;
+    border-radius:999px;
+    background:#f1f1f1;
+    color:#111111;
+    font-family:var(--sans);
+    font-size:13px;
+    text-decoration:none;
+    transition:background 0.2s ease, color 0.2s ease;
+}
+
+.visit-link:hover{
+    background:#83acff;
+    color:#ffffff;
+}
+
+/* ---------- image blocks ---------- */
+.block{
+    margin-bottom:90px;
+}
+
+.block img,
+.block video{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:4px;
+}
+
+/* ---------- rows where every image is the same height ----------
+   Each item's width is set (by script.js) in proportion to its shape,
+   so tall and wide images line up top and bottom without cropping. */
+.feature,
+.row{
+    display:flex;
+    gap:var(--gap);
+    align-items:flex-start;
+}
+
+.feature > *,
+.row > *{
+    flex:var(--ratio, 1) 1 0;
+    min-width:0;
+}
+
+/* logo on a soft square */
+/* The square's size comes only from its width (aspect-ratio).
+   The logo sits on top of it, so it can't stretch the square —
+   Safari otherwise lets a large image push the box taller. */
+.logo-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:1 / 1;
+    min-height:0;
+    overflow:hidden;
+    background:#f3f2ef;
+    border-radius:4px;
+}
+
+.feature .logo-frame img,
+.feature .logo-frame video{
+    position:absolute;
+    inset:14%;
+    width:72%;
+    height:72%;
+    object-fit:contain;
+    border-radius:0;
+    background:transparent;
+}
+
+.feature-large video{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:4px;
+    background:#000;
+}
+
+/* crops into a video: the frame keeps its shape, the video is enlarged inside it.
+   --zoom sets how far in; --focus-x / --focus-y set the point that stays put */
+.video-zoom{
+    --zoom:1.2;
+    /* --focus-x:50%;
+    --focus-y:43.5%; */
+    position:relative;
+    overflow:hidden;
+    border-radius:4px;
+    background:#000;
+}
+
+.block .video-zoom video{
+    border-radius:0;
+    transform:scale(var(--zoom));
+    transform-origin:var(--focus-x) var(--focus-y);
+}
+
+/* before / after logo comparison: the square is split into two equal halves.
+   Each half is three rows (label | logo | space); the outer rows are equal,
+   so both logos sit dead-centre in their half and are drawn at the same height. */
+.logo-compare{
+    container-type:size;          /* lets the logos size from the panel itself */
+    display:grid;
+    grid-template-rows:1fr 1px 1fr;
+    padding:0 10%;
+    text-align:center;
+}
+
+.compare-item{
+    min-height:0;
+    display:grid;
+    grid-template-rows:1fr auto 1fr;
+    justify-items:center;
+}
+
+/* overrides the single-logo rule above; both logos are drawn exactly the same width
+   (the two logos have nearly the same proportions, so their heights match too) */
+.feature .logo-compare img{
+    position:static;
+    inset:auto;
+    width:62cqw;
+    height:auto;
+    max-height:30cqh;
+    object-fit:contain;
+}
+
+.compare-label{
+    align-self:end;
+    margin-bottom:6cqh;
+    font-family:var(--sans);
+    font-size:11px;
+    color:#8a8a8a;
+    letter-spacing:0.02em;
+}
+
+.compare-tagline{
+    align-self:start;
+    margin-top:6cqh;
+}
+
+.compare-divider{
+    height:1px;
+    background:#dddad3;
+}
+
+.compare-tagline{
+    font-family:var(--sans);
+    font-size:10px;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:#333333;
+}
+
+/* the 12 logo states: extra breathing room around the grid */
+.logo-block{
+    margin-top:170px;
+    margin-bottom:170px;
+    padding:0 8%;
+}
+
+/* the 12 logo states: all the same size */
+.logo-grid{
+    display:grid;
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    gap:var(--gap);
+    background:#000000;          /* one black panel behind all 12 */
+    padding:clamp(20px, 4vw, 60px);
+    border-radius:6px;
+}
+
+.logo-grid img{
+    aspect-ratio:15 / 8;         /* the logo canvas is 1500×800 */
+    object-fit:cover;
+    object-position:top;
+    border-radius:0;             /* edges blend into the black panel */
+}
+
+.logo-state{
+    margin:0;
+}
+
+/* "Molding 0%" under each logo, in the same monospace as the original piece */
+.logo-state figcaption{
+    margin-top:10px;
+    text-align:center;
+    font-family:"SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size:12px;
+    letter-spacing:0.02em;
+    color:#bdbdbd;
+}
+
+.block img.centered{
+    max-width:1200px;
+    margin:0 auto;
+}
+
+
+/* ---------- other projects (added by script.js) ---------- */
+.related-projects{
+    margin:0 var(--side);
+    padding:60px 0 100px 0;
+    border-top:1px solid #ececec;
+}
+
+.related-projects h3{
+    font-family:var(--sans);
+    font-size:12px;
+    font-weight:600;
+    color:#111111;
+    margin-bottom:24px;
+}
+
+.related-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:var(--gap);
+}
+
+.related-item{
+    display:block;
+    text-decoration:none;
+}
+
+.related-item img{
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+    border-radius:4px;
+    transition:transform 0.6s cubic-bezier(.2,0,.2,1);
+}
+
+.related-item:hover img{
+    transform:scale(1.02);
+}
+
+.related-item p{
+    margin-top:12px;
+    font-family:var(--serif);
+    font-size:16px;
+    color:#111111;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px){
+    .project-intro{
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        row-gap:40px;
+    }
+    .intro-title{
+        grid-column:1 / -1;
+    }
+    .intro-meta,
+    .intro-description{
+        padding-top:0;
+    }
+    .logo-grid{
+        grid-template-columns:repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px){
+    :root{
+        --side:15px;
+        --gap:12px;
+    }
+    .next-link{
+        display:none;          /* header is tight on phones */
+    }
+    .project-intro{
+        grid-template-columns:1fr;
+        padding:50px 0 50px 0;
+    }
+    .feature,
+    .row{
+        flex-direction:column;   /* stack on phones */
+    }
+    .feature > *,
+    .row > *{
+        flex:none;
+        width:100%;
+    }
+    .logo-grid{
+        grid-template-columns:repeat(3, minmax(0, 1fr));
+    }
+    .block{
+        margin-bottom:60px;
+    }
+    .logo-block{
+        margin-top:90px;
+        margin-bottom:90px;
+        padding:0;
+    }
+    .related-grid{
+        grid-template-columns:1fr;
+    }
+}
+/* three-column grid for the Instagram stories and posts */
+.insta-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:8%;
+    align-items:start;
+    max-width:1100px;          /* the whole grid, smaller and centred */
+    margin:0 auto;
+}
+
+.block .insta-grid img,
+.block .insta-grid video{
+    width:100%;
+    height:auto;
+    border-radius:18px;       /* rounded like a phone screen */
+    background:transparent;
+}
+
+@media (max-width: 800px){
+    .insta-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        max-width:100%;
+    }
+}
+/* ---------- process notes and text (Mantra page) ---------- */
+.process-notes{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    column-gap:40px;
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid #ececec;
+}
+.process-notes p:not(.meta-label){
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.6;
+    color:#222222;
+}
+.process-text{
+    margin:56px 0 0 auto;
+    max-width:36em;
+}
+.process-text p:not(.meta-label){
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.6;
+    color:#222222;
+    margin-bottom:16px;
+}
+.process-text .process-credit{
+    font-family:var(--sans) !important;
+    font-size:12px !important;
+    color:#8a8a8a !important;
+}
+@media (max-width: 800px){
+    .process-notes{ grid-template-columns:1fr; row-gap:24px; }
+    .process-text{ margin-top:40px; max-width:none; }
+}
+/* translation table under the Here There card */
+.meaning-table{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr 2fr;
+    column-gap:40px;
+    margin-top:36px;
+}
+.meaning-table p{
+    padding:14px 0;
+    border-bottom:1px solid #ececec;
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.5;
+    color:#222222;
+}
+.meaning-table p.meta-label{
+    padding:0 0 10px 0;
+    margin:0;
+    color:#8a8a8a;
+    font-family:var(--sans);
+    font-size:11px;
+}
+.process-notes.two{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 800px){
+    .meaning-table{ grid-template-columns:1fr 1fr; column-gap:20px; }
+    .meaning-table p.meta-label:nth-child(3),
+    .meaning-table p.meta-label:nth-child(4){ display:none; }
+    .process-notes.two{ grid-template-columns:1fr; }
+}

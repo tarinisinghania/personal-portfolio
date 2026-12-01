@@ -10,153 +10,206 @@
 </head>
 <body>
 
-<nav>
+<header class="topbar">
     <div class="nav-left" onclick="showPage('work')">
         <div class="nav-name">
             <span class="name-bold">Tarini Singhania</span>
             <span class="name-description">
-                is a graphic designer from India currently based in New York, majoring in Communication Design at Parsons School of Design. Her interest lies with motion graphics, branding, web (UI/UX) design & creative art direction.
+                is a designer and creative coder from India, currently a senior studying Communication Design at Parsons in New York. Her work focuses on motion and identity systems, and she is most interested in how code can make visual communication feel alive.
             </span>
         </div>
     </div>
 
-    <div class="nav-right">
-        <a onclick="showPage('play', this)">Archive</a>
-        <a onclick="showPage('about', this)">About</a>
-    </div>
-</nav>
+    <nav class="nav-right">
+        <a class="nav-link" data-page="work" onclick="showPage('work', this)">Projects</a>
+        <a class="nav-link" data-page="play" onclick="showPage('play', this)">Playground</a>
+        <a class="nav-link" data-page="about" onclick="showPage('about', this)">About</a>
+    </nav>
+
+</header>
 
 
-<!-- ABOUT PAGE (DEFAULT) -->
+<!-- ABOUT PAGE -->
 <section id="about" class="page">
-    <div class="about-text">
-        <p>
-        Hi, I'm <span>Tarini Singhania</span>, currently a New York based designer 
-        majoring in Communication Design at Parsons School of Design. 
-        My interest lies with motion graphics, branding, web (UI/UX) design & creative art direction.
-        </p>
 
-        <p>
-        Originally from India, I bring a unique perspective to my work, blending diverse cultural insights with cutting-edge design principles. Passionate about creating meaningful visual experiences that communicate effectively across various platforms. 
-        To do so, I explore with humor, culture & colors to ensure that there’s never a dull moment in the work I create.
-        </p>
+    <div class="ab-left">
 
-        <div class="about-links">
-            <a href="https://www.linkedin.com/in/tarini-singhania-01b046272/">LinkedIn</a> <a href="/Resume.pdf">Resume</a> <a href="https://mail.google.com/mail/?view=cm&to=tarini.singhania61@gmail.com" target="_blank">Email</a>
+        <div class="ab-intro">
+            <img class="ab-portrait" src="portrait.jpeg" alt="Portrait of Tarini Singhania">
+            <div class="ab-bio">
+                <p>I'm <strong>Tarini Singhania</strong>, a designer and creative coder from India, studying Communication Design at Parsons School of Design in New York.</p>
+                <p>I treat code as a way of thinking rather than a technical skill. It lets me design behavior instead of a single outcome, so an identity can change, react and grow instead of sitting still.</p>
+                <p>Moving between India and New York, I'm drawn to the friction between the two: loud and quiet, handmade and generated. I work across branding, motion, web and creative coding, and I bring humor, color and cultural texture into systems that are usually expected to stay neutral.</p>
+            </div>
+        </div>
+
+        <div class="ab-contact">
+            <h4 class="ab-label">contact</h4>
+            <a href="https://mail.google.com/mail/?view=cm&to=tarini.singhania61@gmail.com" target="_blank">tarini.singhania61@gmail.com</a>
+            <a href="https://www.linkedin.com/in/tarini-singhania-01b046272/" target="_blank">LinkedIn</a>
+            <a href="/Resume.pdf" target="_blank">Resume</a>
         </div>
     </div>
 
-    <div class="about-image">
-        <img id="about-slideshow" src="portrait.jpeg" alt="Work Preview">
+    <div class="ab-right">
+        <div class="ab-block">
+            <h4 class="ab-label">education</h4>
+            <div class="ab-entry">
+                <span class="ab-date">AUG 2023 –<br>MAY 2027</span>
+                <div>
+                    <strong>Parsons School of Design</strong>
+                    <span>BFA Communication Design</span>
+                    <small>Design Head, Parsons Indian Society</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="ab-block">
+            <h4 class="ab-label">experience</h4>
+            <div class="ab-entry">
+                <span class="ab-date">JUN 2026 –<br>AUG 2026</span>
+                <div>
+                    <strong>Ithildin, San Francisco</strong>
+                    <span>Design Intern</span>
+                    <small>UI, typography &amp; color systems</small>
+                </div>
+            </div>
+            <div class="ab-entry">
+                <span class="ab-date">JUN 2026 –<br>AUG 2026</span>
+                <div>
+                    <strong>Shivalik Engineering Industries Ltd.</strong>
+                    <span>Web Designer</span>
+                    <small>Responsive website &amp; design system</small>
+                </div>
+            </div>
+            <div class="ab-entry">
+                <span class="ab-date">OCT 2025 –<br>PRESENT</span>
+                <div>
+                    <strong>Parsons School of Design, New York</strong>
+                    <span>Code Tutor</span>
+                    <small>Creative coding: HTML, CSS, JavaScript</small>
+                </div>
+            </div>
+            <div class="ab-entry">
+                <span class="ab-date">JUN 2025 –<br>AUG 2025</span>
+                <div>
+                    <strong>Design with Sunday, Raipur</strong>
+                    <span>Design Intern</span>
+                    <small>Social media &amp; brand identity</small>
+                </div>
+            </div>
+            <div class="ab-entry">
+                <span class="ab-date">JUN 2024 –<br>JUL 2024</span>
+                <div>
+                    <strong>Enormous, Mumbai</strong>
+                    <span>Design Intern</span>
+                    <small>Logo &amp; brand identity</small>
+                </div>
+            </div>
+        </div>
     </div>
+
 </section>
 
 <!-- WORK PAGE -->
 <section id="work" class="page active">
+    <!-- filter buttons: each card lists its categories in data-category -->
+    <div class="work-filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="branding" aria-pressed="false">Branding</button>
+        <button class="filter-btn" data-filter="ui-ux" aria-pressed="false">UI/UX</button>
+        <button class="filter-btn" data-filter="coding" aria-pressed="false">Creative Coding</button>
+        <button class="filter-btn" data-filter="editorial" aria-pressed="false">Editorial</button>
+    </div>
+
     <div class="work-list">
 
-        <div class="work-row">
+        <!-- portrait — phone -->
+        <div class="work-row" data-category="ui-ux" data-ratio="4/5" style="--focus: 55% 50%;">
             <a href="tipsi.html" class="work-text">
-                <h3>UI/UX App Design</h3>
-                <p class="work-description">An app that allows new drinkers to determine their alcohol limits by caculating recommended comsumption judging by health and daily lifestyle.</p>
-                <div class="work-tags">
-                    UX Design, Interaction Design, UI Design, Identity Design, System Design
-                </div>
+                <h3>Tipsi App Design</h3>
+                <p class="work-description">An app that allows new drinkers to determine their alcohol limits by caculating recommended comsumption judging by health and daily lifestyle.</p>
+                <div class="work-tags"><span>UX Design</span><span>Interaction Design</span><span>UI Design</span><span>Identity Design</span><span>System Design</span></div>
             </a>
             <a href="tipsi.html" class="work-image">
                 <img src="images/tipsi_mockup2.png" alt="UIUX Case Study">
             </a>
         </div>
 
-        <div class="work-row">
+        <!-- landscape — magazine in the grass -->
+        <div class="work-row" data-category="branding coding" data-ratio="3/2" style="--focus: 50% 50%;">
             <a href="fare.html" class="work-text">
-                <h3>Fare Magazine</h3>
+                <h3>Fare Magazine periodical logo</h3>
                 <p class="work-description">Redesigned logo for Fare Magaxine that evolves every 24 hours, just like foods molds over time.</p>
-                <div class="work-tags">
-                    Creative Coding, Brand Identity, Logo Design
-                </div>
+                <div class="work-tags"><span>Creative Coding</span><span>Brand Identity</span><span>Logo Design</span></div>
             </a>
-                    
             <a href="fare.html" class="work-image">
-                <img src="images/fare.png" alt="Fare Magazine">
+                <video src="images/fare/fare-covers-stopmotion.mp4" poster="images/fare/fare-covers-stopmotion.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Fare magazine"></video>
             </a>
         </div>
 
-        <div class="work-row">
+        <!-- landscape — magazine spread -->
+        <div class="work-row" data-category="editorial coding" data-ratio="4/3" style="--focus: 50% 45%;">
             <a href="editorial.html" class="work-text">
-                <h3>Bloomberg Article</h3>
+                <h3>Does the World Hate Your Favorite Brands Now?</h3>
                 <p class="work-description">Live illustration for a chosen op-ed article in two formats: digital and print. Opportunities afforded by code to make something that encourages the reader to relate to the themes described in the article.</p>
-                <div class="work-tags">
-                    Creative Coding, Interactive Illustration, Brand Identity, Editorial
-                </div>
+                <div class="work-tags"><span>Creative Coding</span><span>Interactive Illustration</span><span>Brand Identity</span><span>Editorial</span></div>
             </a>
-                
             <a href="editorial.html" class="work-image">
-                <img src="images/editorial.png" alt="editorial">
+                <!-- looping video; the image shows while it loads -->
+                <video src="images/editorial/editorial.mov" poster="images/editorial/editorial.mov" autoplay muted loop playsinline preload="metadata" aria-label="Bloomberg Article"></video>
             </a>
         </div>
 
-        <div class="work-row">
+                <!-- portrait — perfume bottle -->
+        <div class="work-row" data-category="branding coding" style="--focus: 50% 50%;">
+            <a href="lelabo.html" class="work-text">
+                <h3>Le Labo packaging redesign</h3>
+                <p class="work-description">Automated packaging system for visualizing the inherent data, both definite and sensory, for a collection of Le Labo perfumes.</p>
+                <div class="work-tags"><span>Creative Coding</span><span>Packaging Design</span><span>Brand Identity</span><span>Logo Design</span></div>
+            </a>
+            <a href="lelabo.html" class="work-image">
+                <img src="images/lelabo/mockup-lelabo-row.jpg" alt="Packaging">
+            </a>
+        </div>
+
+        <!-- portrait — poster column -->
+        <div class="work-row" data-category="coding" data-ratio="3/4" style="--focus: 50% 50%;">
             <a href="gtsg.html" class="work-text">
                 <h3>Go Touch Some Grass</h3>
                 <p class="work-description">Website design community project for New York students.</p>
-                <div class="work-tags">
-                    Creative Coding, Community design
-                </div>
+                <div class="work-tags"><span>Creative Coding</span><span>Community design</span></div>
             </a>
             <a href="gtsg.html" class="work-image">
                 <img src="images/artifact.png" alt="Go Touch Some Grass">
             </a>
         </div>
 
-        <div class="work-row">
+        <!-- portrait — tote bag -->
+        <div class="work-row" data-category="branding" style="--focus: 55% 50%;">
             <a href="mantra.html" class="work-text">
                 <h3>Mantra Merch</h3>
                 <p class="work-description">Poster Design including making a merch and gif</p>
-                <div class="work-tags">
-                    Brand Identity, Illustration
-                </div>
+                <div class="work-tags"><span>Brand Identity</span><span>Illustration</span></div>
             </a>
             <a href="mantra.html" class="work-image">
-                <img src="images/mock-up2.jpg" alt="Mantra Merch">
+                <!-- looping video; the image shows while it loads -->
+                <img src="images/mantra/mantramerchgif.gif" alt="mantra merch">
             </a>
         </div>
 
-        <div class="work-row">
-            <a href="lelabo.html" class="work-text">
-                <h3>Le Labo</h3>
-                <p class="work-description">Automated packaging system for visualizing the inherent data, both definite and sensory, for a collection of Le Labo perfumes.</p>
-                <div class="work-tags">
-                    Creative Coding, Packaging Design, Brand Identity, Logo Design
-                </div>
-            </a>
-            <a href="lelabo.html" class="work-image">
-                <img src="images/packaging.png" alt="Packaging">
-            </a>
-        </div>
 
-        <div class="work-row">
+        <!-- landscape — website -->
+        <div class="work-row" data-category="coding" data-ratio="3/2" style="--focus: 0% 50%;">
             <a href="cookie.html" class="work-text">
                 <h3>Growing Relationships</h3>
                 <p class="work-description">The goal is to encourage users to keep visiting the site to water the relationships and give them what they need so that the relationships don’t die!</p>
-                <div class="work-tags">
-                    Creative Coding, Interactive Illustration, Cookie
-                </div>
+                <div class="work-tags"><span>Creative Coding</span><span>Interactive Illustration</span><span>Cookie</span></div>
             </a>
             <a href="cookie.html" class="work-image">
                 <img src="images/cookie.png" alt="Cookie">
             </a>
         </div>
-
-        <!-- <div class="work-row">
-            <div class="work-text">
-                <h3>Poppi</h3>
-                <p class="work-description">Animation visualizing the print in movement.</p>
-            </div>
-            <div class="work-image">
-                <img src="images/poppi.png" alt="Poppi">
-            </div>
-        </div> -->
 
     </div>
 </section>
@@ -165,143 +218,62 @@
 <!-- PLAY PAGE -->
 <section id="play" class="page">
 
-    <!-- VIDEOS -->
     <div class="play-videos">
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/poppi.mp4" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/poppi.mp4" type="video/mp4"></video>
             <p class="play-caption">Blender, After Effects.</p>
         </div>
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/pause.mov" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/pause.mov" type="video/mp4"></video>
             <p class="play-caption">Javascript, Audio sensitive.</p>
         </div>
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/Tarini_Interface.mp4" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/Tarini_Interface.mp4" type="video/mp4"></video>
             <p class="play-caption">Tickex app animation: Adobe after effects</p>
         </div>
-
-        <!-- <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/webpost.mov" type="video/mp4">
-            </video>
-            <p class="play-caption">Tickex app animation: Adobe after effects</p>
-        </div> -->
-
-        <!-- <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/light.mov" type="video/mp4">
-            </video>
-            <p class="play-caption">Tickex app animation: Adobe after effects</p>
-        </div> -->
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/pausebook.mov" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/pausebook.mov" type="video/mp4"></video>
             <p class="play-caption">Accordion Book Design, Topic: Pause</p>
         </div>
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/penny.mov" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/penny.mov" type="video/mp4"></video>
             <p class="play-caption">Penny presser</p>
         </div>
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/timesofindia.mov" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/timesofindia.mov" type="video/mp4"></video>
             <p class="play-caption">Times of India website: Html, CSS, Javascript</p>
         </div>
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/d1.mp4" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/d1.mp4" type="video/mp4"></video>
             <p class="play-caption">Headline animation: Adobe after effects</p>
         </div>
-
         <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/d2.mp4" type="video/mp4">
-            </video>
+            <video autoplay muted loop playsinline><source src="archive/d2.mp4" type="video/mp4"></video>
             <p class="play-caption">Headline animation: Adobe after effects</p>
         </div>
-            <div class="play-item">
-            <video autoplay muted loop playsinline>
-                <source src="archive/K1.mp4" type="video/mp4">
-            </video>
+        <div class="play-item">
+            <video autoplay muted loop playsinline><source src="archive/K1.mp4" type="video/mp4"></video>
             <p class="play-caption">Headline animation: Adobe after effects</p>
         </div>
-
     </div>
 
-
-    <!-- IMAGES -->
     <div class="play-grid">
-
-        <div class="play-item">
-            <img src="archive/Singhania, Tarini_Manifesto.jpg">
-            <p class="play-caption">Design Manifesto</p>
-        </div>
-
-        <div class="play-item">
-            <img src="archive/webpost.png" alt="">
-            <p class="play-caption">Vintage Webpost: Online platform for sending postacards.</p>
-        </div>
-        
-        <div class="play-item">
-            <img src="archive/fashion.png" alt="">
-            <p class="play-caption">Culture + Home</p>
-        </div>
-        
-        <div class="play-item">
-            <img src="archive/sky map.jpg" alt="">
-            <p class="play-caption">Sky Map</p>
-        </div>
-
-        <div class="play-item">
-            <img src="archive/Banaras_Ghat.jpg" alt="">
-            <p class="play-caption">Banaras Ghat: Linocut print</p>
-        </div>
-
-        <div class="play-item">
-            <img src="archive/Menstruation Cycles.jpg" alt="">
-            <p class="play-caption">Menstruation Cycles</p>
-        </div>
-
-        <div class="play-item">
-            <img src="archive/litho.jpeg">
-            <p class="play-caption">Lithography Print</p>
-        </div>
-
-        <div class="play-item">
-            <img src="archive/Reflections of myself .jpg" alt="">
-            <p class="play-caption">Reflections of Myself</p>
-        </div>
-
-        <div class="play-item">
-            <img src="archive/Junk owl .jpg" alt="">
-            <p class="play-caption">Owl made with junk</p>
-        </div>
-
-
+        <div class="play-item"><img src="archive/Singhania, Tarini_Manifesto.jpg" alt=""><p class="play-caption">Design Manifesto</p></div>
+        <div class="play-item"><img src="archive/webpost.png" alt=""><p class="play-caption">Vintage Webpost: Online platform for sending postacards.</p></div>
+        <div class="play-item"><img src="archive/fashion.png" alt=""><p class="play-caption">Culture + Home</p></div>
+        <div class="play-item"><img src="archive/sky map.jpg" alt=""><p class="play-caption">Sky Map</p></div>
+        <div class="play-item"><img src="archive/Banaras_Ghat.jpg" alt=""><p class="play-caption">Banaras Ghat: Linocut print</p></div>
+        <div class="play-item"><img src="archive/Menstruation Cycles.jpg" alt=""><p class="play-caption">Menstruation Cycles</p></div>
+        <div class="play-item"><img src="archive/litho.jpeg" alt=""><p class="play-caption">Lithography Print</p></div>
+        <div class="play-item"><img src="archive/Reflections of myself .jpg" alt=""><p class="play-caption">Reflections of Myself</p></div>
+        <div class="play-item"><img src="archive/Junk owl .jpg" alt=""><p class="play-caption">Owl made with junk</p></div>
     </div>
 
 </section>
 
 
 <div class="bottom-glow"></div>
+<div class="cursor hidden"></div>
 
 <script src="script.js"></script>
 </body>

@@ -3,61 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cookie Garden — Tarini Singhania</title>
     <link rel="icon" type="image/x-icon" href="/favicon.png">
-    <link rel="stylesheet" href="lelabo.css">
+    <!-- shared site styles first (header, fonts, cursor), then the project-page layout -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css">
 </head>
-<body>
-<nav>
+<body class="project-page">
+
+<!-- HEADER: same as the home page -->
+<header class="topbar">
     <div class="nav-left">
-        <a href="index.html">
-            <span class="name-bold">Tarini Singhania</span>
-        </a>
-    </div>
-
-    <div class="nav-right">
-        <a href="index.html?page=play">Archive</a>
-        <a href="index.html?page=about">About</a>
-    </div>
-</nav>
-
-<section class="project-hero">
-
-    <div class="hero-left">
-        <h1>Cookie Garden</h1>
-    </div>
-
-    <div class="hero-right">
-        <p class="project-description">
-            For this project, I designed a virtual relationship garden where each plant represents a meaningful connection in the user’s life. The plants are abstract forms that grow and change based on interaction data—such as check-ins, time spent together, or shared moments. “Watering” symbolizes intentional effort, like reaching out or reflecting on a memory, which helps the plant grow. Over time, consistent care makes the plant more vibrant, while neglect causes it to fade. Each relationship has its own record, allowing users to plant new connections and build a living ecosystem that visually demonstrates how relationships thrive through attention and care.<br>
-            <span>Softwares used: Html, CSS, Javascript</span>
-            <br>
-            <br>
-            <a href="https://tarinisinghania.github.io/Next_level_coding/cookie%20garden/index.html">Visit the website!</a> <br>
-            
-        </p>
-    </div>
-
-</section>
-
-
-<section class="project-showcase">
-
-    <div class="showcase-container">
-        <!-- UNSTRUCTURED / EDITORIAL SECTION -->
-        <div class="editorial-layout">
-        <div class="row single">
-            <img src="images/Screenshot 2025-12-08 at 8.41.42 PM.png" alt="">
+        <div class="nav-name">
+            <a class="name-bold" href="index.html">Tarini Singhania</a>
         </div>
-        <div class="row single">
-            <img src="images/cookie.png" alt="">
+    </div>
+
+    <nav class="nav-right">
+        <a class="nav-link active" href="index.html">Projects</a>
+        <a class="nav-link" href="index.html?page=play">Playground</a>
+        <a class="nav-link" href="index.html?page=about">About</a>
+    </nav>
+
+    <!-- last project, so this loops back to the first one -->
+    <a class="next-link" href="tipsi.html">Next project &rarr;</a>
+</header>
+
+
+<main class="project">
+
+    <!-- INTRO: title | details | description -->
+    <section class="project-intro">
+
+        <div class="intro-title">
+            <h1>Cookie Garden</h1>
         </div>
 
+        <div class="intro-meta">
+            <div class="meta-block">
+                <p class="meta-label">Services</p>
+                <p>Creative Coding</p>
+                <p>Interactive Illustration</p>
+                <p>Interaction Design</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Tools</p>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+            <div class="meta-block">
+                <p class="meta-label">Instructor</p>
+                <p>Talia Cotton</p>
+            </div>
         </div>
 
-    </div>
+        <div class="intro-description">
+            <p class="meta-label">Description</p>
+            <p>A virtual relationship garden where each plant represents a meaningful connection in the user&rsquo;s life. The plants are abstract forms that grow and change based on interaction, such as check-ins, time spent together or shared moments.</p>
+            <p>&ldquo;Watering&rdquo; stands for intentional effort, like reaching out or reflecting on a memory, and helps a plant grow. Consistent care makes it more vibrant, while neglect makes it fade. Each relationship keeps its own record, so users can plant new connections and build a living ecosystem that shows how relationships thrive through attention and care.</p>
+            <a class="visit-link" href="https://tarinisinghania.github.io/Next_level_coding/cookie%20garden/index.html" target="_blank" rel="noopener">Visit the website &nearr;</a>
+        </div>
 
-</section>
+    </section>
+
+
+    <!-- THE GARDEN -->
+    <section class="block">
+        <img src="images/Screenshot 2025-12-08 at 8.41.42 PM.png" alt="The Cookie Garden website">
+    </section>
+
+    <section class="block">
+        <img src="images/cookie.png" alt="Plants growing in the garden">
+    </section>
+
+</main>
+
+<!-- "Other projects" is added here automatically by script.js -->
 <script src="script.js"></script>
 </body>
 </html>
