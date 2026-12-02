@@ -490,3 +490,35 @@
     .meaning-table p.meta-label:nth-child(4){ display:none; }
     .process-notes.two{ grid-template-columns:1fr; }
 }
+/* "What it became" and "Why Fit" side by side under the typeface image */
+.process-pair{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+    column-gap:40px;
+    margin-top:36px;
+    padding-top:24px;
+    border-top:1px solid #ececec;
+}
+.process-pair p:not(.meta-label){
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.6;
+    color:#222222;
+    margin-bottom:16px;
+    max-width:36em;
+}
+.process-pair .process-credit{
+    font-family:var(--sans) !important;
+    font-size:12px !important;
+    color:#8a8a8a !important;
+}
+@media (max-width: 800px){
+    .process-pair{ grid-template-columns:1fr; row-gap:24px; }
+}
+/* show a tall image or animation whole, within one screen */
+.block img.fit-screen{
+    width:auto;
+    max-width:100%;
+    max-height:80vh;
+    margin:0 auto;
+}
