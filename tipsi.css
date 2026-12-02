@@ -746,3 +746,67 @@ body.tipsi-page{
         );
     }
 }
+
+/* =========================================================
+   MATCH THE REST OF THE PORTFOLIO
+   Smaller gap between the mockups and the case study, and
+   the same type as the other project pages: Caslon for
+   headings and text, Archivo for labels.
+   ========================================================= */
+
+/* the gap under the mockups: .block (90px) + main padding (80px) + heading margin (50px) */
+.tipsi-page main.project{ padding-bottom:50px; }
+.tipsi-page main.project .block:last-child{ margin-bottom:0; }
+.tipsi-page .item4 > h1:first-child{ margin-top:40px; }
+
+/* section headings: small caption-style labels above each image,
+   like the "Services" / "Description" labels on the other project pages */
+.tipsi-page .item4 h1{
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:12px;
+    line-height:1.4;
+    letter-spacing:0.01em;
+    color:#8a8a8a;
+    margin-left:var(--side);
+    margin-top:60px;
+    margin-bottom:10px;
+}
+
+/* body text */
+.tipsi-page .competitor-analysis p{
+    font-family:var(--serif);
+    font-size:16px;
+    line-height:1.6;
+    color:#222222;
+    max-width:36em;
+    margin-left:var(--side);
+    margin-top:0;
+}
+
+/* key feature cards: line up with the page edges, sans like the tags on the home page */
+.tipsi-page .key-grid{
+    margin:0 var(--side);
+    padding:0;
+    gap:16px;
+}
+.tipsi-page .key-grid div{
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.35;
+    border-radius:14px;
+    padding:18px;
+}
+.tipsi-page .key-grid img{
+    width:32px;
+}
+
+/* the two-column headings sit at the top of their column */
+.tipsi-page .business h1,
+.tipsi-page .valueeffort h1{ margin-left:0; margin-top:70px; }
+.tipsi-page .business{ margin-left:var(--side); }
+
+@media (max-width: 768px){
+    .tipsi-page .item4 h1{ font-size:11px; margin-top:44px; }
+    .tipsi-page .key-grid{ margin:0 var(--side); }
+}
