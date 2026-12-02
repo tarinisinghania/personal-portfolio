@@ -8,6 +8,43 @@
     <!-- shared site styles first (header, fonts, cursor), then the project-page layout -->
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="project.css">
+    <style>
+        /* UI elements: the text on the left stays put while the elements scroll past on the right;
+           the left text swaps to match whichever element is in view */
+        .ui-intro{ margin-bottom:60px; max-width:36em; }
+        .ui-intro h2, .ui-text h2{
+            font-family:var(--serif); font-weight:400; font-size:20px; line-height:1.2; margin:0 0 12px;
+        }
+        .ui-scroll{
+            display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);
+            gap:var(--gap, 40px); align-items:start; margin-bottom:90px;
+        }
+        .ui-sticky{ position:sticky; top:130px; display:grid; }
+        .ui-sticky .ui-text{
+            grid-area:1/1;                       /* all texts share one spot */
+            opacity:0; transform:translateY(10px);
+            transition:opacity .45s ease, transform .45s ease;
+            pointer-events:none;
+        }
+        .ui-sticky .ui-text.active{ opacity:1; transform:none; pointer-events:auto; }
+        .ui-list .ui-text{ display:none; }      /* on desktop the text lives in the sticky column */
+        .ui-item{ margin-bottom:120px; }
+        .ui-item:last-child{ margin-bottom:0; }
+        .ui-num{ font-family:var(--sans); font-size:11px; color:#8a8a8a; margin-bottom:10px; }
+        .ui-text p:not(.meta-label):not(.ui-num){
+            font-family:var(--serif); font-size:14px; line-height:1.55; color:#222; margin-bottom:12px;
+        }
+        .ui-why{ margin-top:22px; }
+        .ui-media video, .ui-media img{ display:block; width:100%; height:auto; border-radius:4px; }
+        .ui-shots{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:12px; }
+        @media (max-width:800px){
+            .ui-scroll{ grid-template-columns:1fr; }
+            .ui-sticky{ display:none; }
+            .ui-list .ui-text{ display:block; margin-bottom:24px; }
+            .ui-item{ margin-bottom:60px; }
+            .ui-shots{ grid-template-columns:1fr; }
+        }
+    </style>
 </head>
 <body class="project-page">
 
@@ -54,6 +91,7 @@
             <div class="meta-block">
                 <p class="meta-label">Instructor</p>
                 <p>Bryant Wells</p>
+                <p>Spring 2025</p>
             </div>
         </div>
 
@@ -66,12 +104,94 @@
     </section>
 
 
-    <!-- POSTER + SITE WALKTHROUGH -->
+    <!-- SAFARI MOCKUP: the site in a browser on the beach photo, 2x speed -->
     <section class="block">
-        <div class="row">
-            <img src="images/gtsg/artifact.png" alt="Go Touch Some Grass poster">
-            <video src="images/gtsg/gtsg.mp4" autoplay muted loop playsinline preload="metadata"
-                   aria-label="Walkthrough of the website"></video>
+        <video src="images/gtsg/gtsg-safari.mp4" autoplay muted loop playsinline
+               aria-label="The Go Touch Some Grass website playing in a Safari window over a beach at sunset"
+               style="width:100%;display:block;"></video>
+    </section>
+
+
+    <section class="ui-scroll">
+        <!-- filled by the script below with a copy of each text -->
+        <div class="ui-sticky" aria-hidden="true"></div>
+        <div class="ui-list">
+            <div class="ui-item">
+                <div class="ui-text">
+            <p class="ui-num">01</p>
+            <h2>The rings: in, around and outside NYC</h2>
+            <p class="meta-label">Design choice</p>
+            <p>The rings and their glowing arcs are drawn to look like a wifi signal. Wifi is how we stay connected all day, so the site borrows that symbol and turns it around: each bar of the signal takes you further from the city and further offline. The stronger the signal you pick, the more you get to log off for a while and go touch some grass.</p>
+            <div class="ui-why">
+                <p class="meta-label">Why</p>
+                <p>Distance is the first thing a busy student thinks about: how far can I actually go this weekend? The rings work like a map seen from above, with the city at the center, so choosing a trip feels like choosing how far to step away rather than reading through a menu.</p>
+            </div>
+                </div>
+                <div class="ui-media">
+            <video src="images/gtsg/gtsg-rings.mp4" autoplay muted loop playsinline aria-label="Hovering over the three rings on the home page"></video>
+                </div>
+            </div>
+            <div class="ui-item">
+                <div class="ui-text">
+            <p class="ui-num">02</p>
+            <h2>Go green / go blue</h2>
+            <!-- <p>A button in the corner switches the whole site between a blue sky and green grass, and its label flips between &ldquo;go green!&rdquo; and &ldquo;go blue!&rdquo;.</p> -->
+            <div class="ui-why">
+                <p class="meta-label">Why</p>
+                <p>It plays on the name. You can look up at the sky or go touch the grass, and the switch gives a small moment of play before you pick a trip. Both backgrounds are soft, grainy gradients, so the screen itself feels calmer than a usual website.</p>
+            </div>
+                </div>
+                <div class="ui-media">
+            <video src="images/gtsg/gtsg-theme.mp4" autoplay muted loop playsinline aria-label="Switching the site between the blue sky and the green grass"></video>
+                </div>
+            </div>
+            <div class="ui-item">
+                <div class="ui-text">
+            <p class="ui-num">03</p>
+            <h2>The calendar</h2>
+            <!-- <p>Inside each ring, the months run down the left side. Picking a month shows one getaway timed to a day off that month, such as New Orleans for Presidents&rsquo; Day, the Hamptons for Memorial Day, Lake George for the Fourth of July and Vermont for winter break, with how to get there by car or train.</p> -->
+            <div class="ui-why">
+                <p class="meta-label">Why</p>
+                <p>Students plan their lives around the academic calendar, and long weekends and breaks are the only time they can really leave. Tying each trip to a date turns &ldquo;I should get out more&rdquo; into a plan with a day already set aside for it.</p>
+            </div>
+                </div>
+                <div class="ui-media">
+            <video src="images/gtsg/gtsg-calendar.mp4" autoplay muted loop playsinline aria-label="Clicking through the months to see a getaway for each one"></video>
+            <div class="ui-shots">
+                <img src="images/gtsg/gtsg-brooklyn.jpg" alt="In NYC: cycling on the Brooklyn Bridge, on the green background">
+                <img src="images/gtsg/gtsg-harriman.jpg" alt="Around NYC: Harriman State Park, on a mint gradient">
+                <img src="images/gtsg/gtsg-catskills.jpg" alt="Outside NYC: the Catskill Mountains, on the blue background">
+            </div>
+                </div>
+            </div>
+            <div class="ui-item">
+                <div class="ui-text">
+            <p class="ui-num">04</p>
+            <h2>The guestbook</h2>
+            <p>The comment page invites visitors to sign the guestbook. Their answers go through a Google Form into a spreadsheet, and the page reads that sheet to show each name, comment and recommendation with its date.</p>
+            <div class="ui-why">
+                <p class="meta-label">Why</p>
+                <p>The site works better when students share places with each other. A guestbook turns it from a list I made into something the community adds to, and running it on Google Forms kept it simple to build and easy for anyone to use.</p>
+            </div>
+                </div>
+                <div class="ui-media">
+            <video src="images/gtsg/gtsg-guestbook.mp4" autoplay muted loop playsinline aria-label="Filling in the Google Form, the response appearing in the sheet, and then on the guestbook page"></video>
+                </div>
+            </div>
+            <div class="ui-item">
+                <div class="ui-text">
+            <p class="ui-num">05</p>
+            <h2>About</h2>
+            <!-- <p>The about page sets the description over a photo taken through an open window, looking out at the sea.</p>
+            <div class="ui-why">
+                <p class="meta-label">Why</p>
+                <p>Looking out of a window is the feeling the site is after: a break in the day and a reminder that there is somewhere else to be. It frames the idea of the project before you even read it.</p>
+            </div> -->
+                </div>
+                <div class="ui-media">
+            <img src="images/gtsg/gtsg-about.jpg" alt="The about page, with the description over a view through an open window">
+                </div>
+            </div>
         </div>
     </section>
 
@@ -79,5 +199,26 @@
 
 <!-- "Other projects" is added here automatically by script.js -->
 <script src="script.js"></script>
+<script>
+// copy each element's text into the sticky column, then show the one whose media is in view
+(function(){
+    const sticky=document.querySelector('.ui-sticky');
+    const items=[...document.querySelectorAll('.ui-item')];
+    if(!sticky||!items.length) return;
+    const texts=items.map(item=>{
+        const t=item.querySelector('.ui-text').cloneNode(true);
+        sticky.appendChild(t); return t;
+    });
+    function update(){
+        const line=window.innerHeight*0.45;          // the item crossing this line is the current one
+        let current=0;
+        items.forEach((item,i)=>{ if(item.getBoundingClientRect().top<line) current=i; });
+        texts.forEach((t,i)=>t.classList.toggle('active',i===current));
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+})();
+</script>
 </body>
 </html>
